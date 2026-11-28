@@ -89,6 +89,7 @@ parse). A stored value that is not a valid number or amount fails with Doctrine'
 {{ order.phone|mg_phone('international') }} {# +261 34 12 345 67 #}
 {{ 2026|mg_spell }}                         {# enina amby roapolo sy roa arivo #}
 {{ 3|mg_ordinal }}                          {# fahatelo #}
+{{ '14:30'|mg_time }}                       {# amin'ny roa sy sasany tolakandro #}
 {{ 30000000|mg_spell('traditional') }}      {# telo safatsiroa #}
 {{ order.createdAt|mg_date }}               {# 27 Novambra 2026 #}
 {{ order.createdAt|mg_date('numeric') }}    {# 27/11/2026 #}
@@ -112,6 +113,7 @@ mdg_utils:
         grouping: space        # space (Ar 1 500), dot (Ar 1.500) or comma (Ar 1,500)
         symbol_position: before # before (Ar 1 500) or after (1 500 Ar)
         decimal: comma         # comma (Ar 1 500,50) or dot
+        currency_display: symbol # symbol (Ar 1 500) or code (MGA 1 500)
 ```
 
 The `ariary` filter writes with these options. `AriaryAmount` reads every Malagasy

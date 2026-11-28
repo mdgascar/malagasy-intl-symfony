@@ -7,6 +7,7 @@ namespace Mdgascar\MdgUtilsBundle\Twig;
 use Mdgascar\MdgUtils\Ariary\Ariary;
 use Mdgascar\MdgUtils\Date\DateStyle;
 use Mdgascar\MdgUtils\Date\MalagasyDate;
+use Mdgascar\MdgUtils\Date\MalagasyTime;
 use Mdgascar\MdgUtils\Phone\PhoneNumber;
 use Mdgascar\MdgUtils\Phone\PhoneNumberFormat;
 use Mdgascar\MdgUtils\Words\NumberSystem;
@@ -38,6 +39,7 @@ final class MdgUtilsExtension extends AbstractExtension
             new TwigFilter('mg_spell', $this->spell(...)),
             new TwigFilter('mg_ordinal', $this->ordinal(...)),
             new TwigFilter('mg_date', $this->date(...)),
+            new TwigFilter('mg_time', $this->time(...)),
         ];
     }
 
@@ -97,6 +99,19 @@ final class MdgUtilsExtension extends AbstractExtension
             $date === null => self::NOTHING,
             $date instanceof \DateTimeInterface => MalagasyDate::fromDateTime($date)->format($style),
             default => MalagasyDate::fromString($date)->format($style),
+        };
+    }
+
+    /**
+     * `{{ order.createdAt|mg_time }}` prints `amin'ny roa sy sasany tolakandro`. Text must be a
+     * time such as `14:30`.
+     */
+    public function time(\DateTimeInterface|string|null $time): string
+    {
+        return match (true) {
+            $time === null => self::NOTHING,
+            $time instanceof \DateTimeInterface => MalagasyTime::fromDateTime($time)->spell(),
+            default => MalagasyTime::fromString($time)->spell(),
         };
     }
 }

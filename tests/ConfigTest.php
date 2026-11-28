@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mdgascar\MdgUtilsBundle\Tests;
 
+use Mdgascar\MdgUtils\Ariary\CurrencyDisplay;
 use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
 use Mdgascar\MdgUtils\Ariary\Grouping;
 use Mdgascar\MdgUtils\Ariary\SymbolPosition;
@@ -24,13 +25,14 @@ final class ConfigTest extends KernelTestCase
     public function testEachOptionCanBeSet(): void
     {
         $options = $this->service(
-            $this->boot(['ariary' => ['grouping' => 'comma', 'symbol_position' => 'after', 'decimal' => 'dot']]),
+            $this->boot(['ariary' => ['grouping' => 'comma', 'symbol_position' => 'after', 'decimal' => 'dot', 'currency_display' => 'code']]),
             AriaryOptions::class,
         );
 
         self::assertSame(Grouping::Comma, $options->grouping);
         self::assertSame(SymbolPosition::After, $options->symbolPosition);
         self::assertSame(DecimalSeparator::Dot, $options->decimal);
+        self::assertSame(CurrencyDisplay::Code, $options->currencyDisplay);
     }
 
     public function testAnUnknownValueFailsWhenTheContainerIsBuilt(): void

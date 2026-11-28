@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mdgascar\MdgUtilsBundle;
 
 use Mdgascar\MdgUtils\Ariary\Ariary;
+use Mdgascar\MdgUtils\Ariary\CurrencyDisplay;
 use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
 use Mdgascar\MdgUtils\Ariary\Grouping;
 use Mdgascar\MdgUtils\Ariary\SymbolPosition;
@@ -14,7 +15,8 @@ use Mdgascar\MdgUtils\MdgUtilsException;
 /**
  * How the app writes and reads Ariary amounts: the `mdg_utils.ariary` config, as a service.
  *
- * Writing follows the configured grouping, symbol position and decimal separator. Reading
+ * Writing follows the configured grouping, symbol position, decimal separator and currency
+ * display (symbol `Ar` or ISO code `MGA`). Reading
  * accepts every Malagasy separator (space or dot) unless the app writes English-style
  * amounts (`grouping: comma`), in which case it reads exactly that convention.
  */
@@ -24,6 +26,7 @@ final readonly class AriaryOptions
         public Grouping $grouping = Grouping::DEFAULT,
         public SymbolPosition $symbolPosition = SymbolPosition::Before,
         public DecimalSeparator $decimal = DecimalSeparator::DEFAULT,
+        public CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol,
     ) {
         if ($grouping->value === $decimal->value) {
             throw new \InvalidArgumentException(\sprintf(
@@ -38,7 +41,7 @@ final readonly class AriaryOptions
      */
     public function format(Ariary $amount): string
     {
-        return $amount->format($this->grouping, $this->symbolPosition, $this->decimal);
+        return $amount->format($this->grouping, $this->symbolPosition, $this->decimal, $this->currencyDisplay);
     }
 
     /**
