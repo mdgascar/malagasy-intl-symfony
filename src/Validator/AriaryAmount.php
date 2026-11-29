@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Validator;
+namespace Mdgascar\MalagasyIntlBundle\Validator;
 
 use Symfony\Component\Validator\Constraint;
 
 /**
  * The value is an Ariary amount: text such as `Ar 1 500` or `1 500,50` (read with the
- * `mdg_utils.ariary` config), a non-negative number, or an `Ariary`. `null` and `''` pass:
+ * `malagasy_intl.ariary` config), a non-negative number, or an `Ariary`. `null` and `''` pass:
  * add `NotBlank` to require a value.
  *
  * Example: `#[AriaryAmount] public ?string $total = null;`

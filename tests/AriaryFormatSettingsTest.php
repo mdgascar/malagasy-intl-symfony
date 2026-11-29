@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Tests;
+namespace Mdgascar\MalagasyIntlBundle\Tests;
 
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
-use Mdgascar\MdgUtils\Ariary\Grouping;
-use Mdgascar\MdgUtils\Ariary\SymbolPosition;
-use Mdgascar\MdgUtils\ErrorCode;
-use Mdgascar\MdgUtils\MdgUtilsException;
-use Mdgascar\MdgUtilsBundle\AriaryOptions;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
+use Mdgascar\MalagasyIntl\Ariary\Grouping;
+use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntl\ErrorCode;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
+use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-final class AriaryOptionsTest extends TestCase
+final class AriaryFormatSettingsTest extends TestCase
 {
     private const int AMOUNT = 1500;
     private const float DECIMAL_AMOUNT = 1500.5;
@@ -34,33 +34,33 @@ final class AriaryOptionsTest extends TestCase
     #[DataProvider('readableAmounts')]
     public function testReadAcceptsAnAmountInEveryFormAnAppHasIt(mixed $value): void
     {
-        self::assertEquals(self::AMOUNT, (new AriaryOptions())->read($value)->amount());
+        self::assertEquals(self::AMOUNT, (new AriaryFormatSettings())->parse($value)->amount());
     }
 
     public function testEnglishStyleOptionsWriteAndReadEnglishStyleText(): void
     {
-        $options = new AriaryOptions(Grouping::Comma, SymbolPosition::After, DecimalSeparator::Dot);
+        $options = new AriaryFormatSettings(Grouping::Comma, SymbolPosition::After, DecimalSeparator::Dot);
 
         self::assertSame("1,500.5\u{00A0}Ar", $options->format(Ariary::fromFloat(self::DECIMAL_AMOUNT)));
-        self::assertSame(self::DECIMAL_AMOUNT, $options->read('1,500.5')->amount());
-        self::assertNull($options->tryRead('1 500'));
+        self::assertSame(self::DECIMAL_AMOUNT, $options->parse('1,500.5')->amount());
+        self::assertNull($options->tryParse('1 500'));
     }
 
     public function testReadRejectsOtherTypesWithInvalidType(): void
     {
         try {
-            (new AriaryOptions())->read([self::AMOUNT]);
-            self::fail('Expected MdgUtilsException');
-        } catch (MdgUtilsException $exception) {
+            (new AriaryFormatSettings())->parse([self::AMOUNT]);
+            self::fail('Expected MalagasyIntlException');
+        } catch (MalagasyIntlException $exception) {
             self::assertSame(ErrorCode::InvalidType, $exception->errorCode);
         }
     }
 
     public function testTryReadReturnsNullForInvalidInput(): void
     {
-        $options = new AriaryOptions();
+        $options = new AriaryFormatSettings();
 
-        self::assertNull($options->tryRead(-1));
-        self::assertNull($options->tryRead('abc'));
+        self::assertNull($options->tryParse(-1));
+        self::assertNull($options->tryParse('abc'));
     }
 }

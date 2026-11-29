@@ -15,4 +15,4 @@ doctrine:
       - any-glob-to-any-file: ["src/Doctrine/**", "tests/DoctrineTypeTest.php"]
 config:
   - changed-files:
-      - any-glob-to-any-file: ["src/MdgUtilsBundle.php", "src/AriaryOptions.php", "tests/ConfigTest.php"]
+      - any-glob-to-any-file: ["src/MalagasyIntlBundle.php", "src/AriaryFormatSettings.php", "tests/ConfigTest.php"]

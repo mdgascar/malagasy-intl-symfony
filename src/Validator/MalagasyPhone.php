@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Validator;
+namespace Mdgascar\MalagasyIntlBundle\Validator;
 
-use Mdgascar\MdgUtils\Phone\PhoneLineType;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
 use Symfony\Component\Validator\Constraint;
 
 /**
