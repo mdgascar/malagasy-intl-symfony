@@ -25,6 +25,11 @@ Mdgascar\MdgUtilsBundle\MdgUtilsBundle::class => ['all' => true],
 Each part needs its library and is skipped without it: the constraints need
 `symfony/validator`, the filters `twig/twig`, and the types DoctrineBundle (DBAL 4).
 
+## Requirements
+
+PHP 8.3, 8.4 or 8.5 with Symfony 7.4 LTS, or Symfony 8.x on PHP 8.4 and later. Full list:
+[Supported versions](https://mdgascar.github.io/mdg-utils-docs/docs/supported-versions/).
+
 ## Validation
 
 ```php
