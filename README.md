@@ -95,6 +95,7 @@ parse). A stored value that is not a valid number or amount fails with Doctrine'
 {{ 2026|mg_spell }}                         {# enina amby roapolo sy roa arivo #}
 {{ 3|mg_ordinal }}                          {# fahatelo #}
 {{ '14:30'|mg_time }}                       {# amin'ny roa sy sasany tolakandro #}
+{{ order.createdAt|mg_datetime }}           {# 23 Novambra 2026 amin'ny roa sy sasany tolakandro #}
 {{ 30000000|mg_spell('traditional') }}      {# telo safatsiroa #}
 {{ order.createdAt|mg_date }}               {# 27 Novambra 2026 #}
 {{ order.createdAt|mg_date('numeric') }}    {# 27/11/2026 #}

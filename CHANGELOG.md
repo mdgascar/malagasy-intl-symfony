@@ -6,7 +6,9 @@ GitHub release; Packagist picks up the tag.
 
 ## 0.4.0
 
-Requires `mdgascar/mdg-utils` ^0.11 (spec 0.10.0).
+Requires `mdgascar/mdg-utils` ^0.12 (spec 0.11.0).
+
+- The `mg_datetime` Twig filter: `{{ '2026-11-23T14:30'|mg_datetime }}` prints `23 Novambra 2026 amin'ny roa sy sasany tolakandro`.
 
 - The `mg_time` Twig filter: `{{ '14:30'|mg_time }}` prints `amin'ny roa sy sasany tolakandro`.
 - Config `mdg_utils.ariary.currency_display`: `symbol` (default, `Ar 1 500`) or `code` (`MGA 1 500`).
