@@ -37,10 +37,10 @@ final class TwigTest extends KernelTestCase
         yield 'phone from text' => ['{{ v|mg_phone }}', self::E164, '034 12 345 67'];
         yield 'phone with a format' => ["{{ v|mg_phone('international') }}", PhoneNumber::parse(self::E164), '+261 34 12 345 67'];
         yield 'words from an int' => ['{{ v|mg_spell }}', self::WORDS_NUMBER, 'iraika amby roapolo'];
-        yield 'date and time from text' => ['{{ v|mg_datetime }}', '2026-11-23T14:30', '23 Novambra 2026 amin&#039;ny roa sy sasany tolakandro'];
-        yield 'date and time with a style' => ["{{ v|mg_datetime('full') }}", new \DateTimeImmutable('2026-11-23 07:15'), 'Alatsinainy 23 Novambra 2026 amin&#039;ny fito sy fahefany maraina'];
-        yield 'time from text' => ['{{ v|mg_time }}', '14:30', "amin&#039;ny roa sy sasany tolakandro"];
-        yield 'time from a DateTime' => ['{{ v|mg_time }}', new \DateTimeImmutable('2026-11-27 07:15'), "amin&#039;ny fito sy fahefany maraina"];
+        yield 'date and time from text' => ['{{ v|mg_datetime }}', '2026-11-23T14:30', '23 Novambra 2026 amin&#039;ny roa sy telopolo minitra tolakandro'];
+        yield 'date and time with a style' => ["{{ v|mg_datetime('full') }}", new \DateTimeImmutable('2026-11-23 07:15'), 'Alatsinainy 23 Novambra 2026 amin&#039;ny fito sy dimy ambin&#039;ny folo minitra maraina'];
+        yield 'time from text' => ['{{ v|mg_time }}', '14:30', "amin&#039;ny roa sy telopolo minitra tolakandro"];
+        yield 'time from a DateTime' => ['{{ v|mg_time }}', new \DateTimeImmutable('2026-11-27 07:15'), "amin&#039;ny fito sy dimy ambin&#039;ny folo minitra maraina"];
         yield 'ordinal' => ['{{ v|mg_ordinal }}', self::ORDINAL_NUMBER, 'fahatelo'];
         yield 'ordinal of one' => ['{{ v|mg_ordinal }}', 1, 'voalohany'];
         yield 'ordinal in the traditional system' => ["{{ v|mg_ordinal('traditional') }}", self::TRADITIONAL_ORDINAL, 'fahatelo safatsiroa'];

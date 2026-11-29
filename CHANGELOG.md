@@ -4,6 +4,12 @@
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
 
+## 0.6.0
+
+Requires `mdgascar/malagasy-intl` ^0.14 (spec 0.13.0). **Breaking:** times are spelled with
+every minute counted (`amin'ny roa sy telopolo minitra tolakandro` for 14:30), and the parts of
+the day change at night (`alina` 0–3 and 20–23, `hariva` 18–19).
+
 ## 0.5.0
 
 Requires `mdgascar/malagasy-intl` ^0.13 (spec 0.12.0). **Breaking: renamed** so each name says
