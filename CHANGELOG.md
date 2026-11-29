@@ -4,6 +4,11 @@
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
 
+## 0.7.0
+
+Requires `mdgascar/malagasy-intl` ^0.15 (spec 0.14.0). New grouping value `none`: amounts are
+written with no thousand separator (`Ar 1500`) and read only as plain numbers (`1500,50`).
+
 ## 0.6.0
 
 Requires `mdgascar/malagasy-intl` ^0.14 (spec 0.13.0). **Breaking:** times are spelled with

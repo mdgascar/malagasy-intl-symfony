@@ -116,7 +116,7 @@ Only Ariary amounts have options:
 # config/packages/malagasy_intl.yaml
 malagasy_intl:
     ariary:
-        grouping: space        # space (Ar 1 500), dot (Ar 1.500) or comma (Ar 1,500)
+        grouping: space        # space (Ar 1 500), dot (Ar 1.500), comma (Ar 1,500) or none (Ar 1500)
         symbol_position: before # before (Ar 1 500) or after (1 500 Ar)
         decimal: comma         # comma (Ar 1 500,50) or dot
         currency_display: symbol # symbol (Ar 1 500) or code (MGA 1 500)
@@ -124,7 +124,8 @@ malagasy_intl:
 
 The `ariary` filter writes with these options. `AriaryAmount` reads every Malagasy
 separator (space or dot) with the configured decimal separator; with `grouping: comma` it
-reads English-style text such as `1,500.50` instead. An unknown value, or the same
+reads English-style text such as `1,500.50` instead, and with `grouping: none` only plain
+numbers such as `1500,50`. An unknown value, or the same
 character for grouping and decimal, fails when the container is built.
 
 ## Versioning

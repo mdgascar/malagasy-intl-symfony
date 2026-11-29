@@ -46,6 +46,14 @@ final class AriaryFormatSettingsTest extends TestCase
         self::assertNull($options->tryParse('1 500'));
     }
 
+    public function testNoGroupingReadsOnlyPlainNumbers(): void
+    {
+        $options = new AriaryFormatSettings(Grouping::None);
+
+        self::assertSame(self::DECIMAL_AMOUNT, $options->parse('1500,5')->amount());
+        self::assertNull($options->tryParse('1 500'));
+    }
+
     public function testReadRejectsOtherTypesWithInvalidType(): void
     {
         try {

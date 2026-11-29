@@ -44,7 +44,7 @@ final class MalagasyIntlBundle extends AbstractBundle
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->enumNode(self::GROUPING)
-                            ->info('Thousands separator: space (Ar 1 500), dot (Ar 1.500) or comma (Ar 1,500, English style; amounts are then read in that style only).')
+                            ->info('Thousands separator: space (Ar 1 500), dot (Ar 1.500), comma (Ar 1,500, English style; amounts are then read in that style only) or none (Ar 1500, read with no separator at all).')
                             ->enumFqcn(Grouping::class)
                             ->defaultValue(Grouping::DEFAULT)
                         ->end()
