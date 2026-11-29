@@ -23,7 +23,7 @@
     },
     "require": {
         "php": ">=8.3",
-        "mdgascar/mdg-utils": "^0.10",
+        "mdgascar/mdg-utils": "^0.12",
         "symfony/config": "^7.4 || ^8.0",
         "symfony/dependency-injection": "^7.4 || ^8.0",
         "symfony/http-kernel": "^7.4 || ^8.0"
@@ -80,7 +80,9 @@
             "@composer validate --strict",
             "@cs",
             "@stan",
-            "@mnd"
-        ]
+            "@mnd",
+            "@style-check"
+        ],
+        "style-check": "php tools/style-check/check.php"
     }
 }

@@ -21,9 +21,9 @@ final class TwigTest extends KernelTestCase
     private const int ORDINAL_NUMBER = 3;
     private const int TRADITIONAL_ORDINAL = 30_000_000;
     private const float WORDS_DECIMAL = 0.5;
-    // 30 000 000: 'telopolo tapitrisa' in the standard system.
+    /** 30 000 000: 'telopolo tapitrisa' in the standard system. */
     private const int TRADITIONAL_NUMBER = 30_000_000;
-    // A float this large has lost its decimals; text keeps them (core spec words rule 13).
+    /** A float this large has lost its decimals; text keeps them (core spec words rule 13). */
     private const string EXACT_TEXT = '2000000000000000.9';
     private const string ISO_DATE = '2026-11-27';
 
@@ -37,6 +37,10 @@ final class TwigTest extends KernelTestCase
         yield 'phone from text' => ['{{ v|mg_phone }}', self::E164, '034 12 345 67'];
         yield 'phone with a format' => ["{{ v|mg_phone('international') }}", PhoneNumber::parse(self::E164), '+261 34 12 345 67'];
         yield 'words from an int' => ['{{ v|mg_spell }}', self::WORDS_NUMBER, 'iraika amby roapolo'];
+        yield 'date and time from text' => ['{{ v|mg_datetime }}', '2026-11-23T14:30', '23 Novambra 2026 amin&#039;ny roa sy sasany tolakandro'];
+        yield 'date and time with a style' => ["{{ v|mg_datetime('full') }}", new \DateTimeImmutable('2026-11-23 07:15'), 'Alatsinainy 23 Novambra 2026 amin&#039;ny fito sy fahefany maraina'];
+        yield 'time from text' => ['{{ v|mg_time }}', '14:30', "amin&#039;ny roa sy sasany tolakandro"];
+        yield 'time from a DateTime' => ['{{ v|mg_time }}', new \DateTimeImmutable('2026-11-27 07:15'), "amin&#039;ny fito sy fahefany maraina"];
         yield 'ordinal' => ['{{ v|mg_ordinal }}', self::ORDINAL_NUMBER, 'fahatelo'];
         yield 'ordinal of one' => ['{{ v|mg_ordinal }}', 1, 'voalohany'];
         yield 'ordinal in the traditional system' => ["{{ v|mg_ordinal('traditional') }}", self::TRADITIONAL_ORDINAL, 'fahatelo safatsiroa'];
@@ -45,7 +49,7 @@ final class TwigTest extends KernelTestCase
         yield 'words in the traditional system' => ["{{ v|mg_spell('traditional') }}", self::TRADITIONAL_NUMBER, 'telo safatsiroa'];
         yield 'date from a DateTime' => ['{{ v|mg_date }}', new \DateTimeImmutable(self::ISO_DATE), '27 Novambra 2026'];
         yield 'date from text with a style' => ["{{ v|mg_date('numeric') }}", self::ISO_DATE, '27/11/2026'];
-        foreach (['ariary', 'mg_phone', 'mg_spell', 'mg_ordinal', 'mg_date'] as $filter) {
+        foreach (['ariary', 'mg_phone', 'mg_spell', 'mg_ordinal', 'mg_date', 'mg_time', 'mg_datetime'] as $filter) {
             yield "{$filter} prints nothing for null" => ["{{ v|{$filter} }}", null, ''];
         }
     }

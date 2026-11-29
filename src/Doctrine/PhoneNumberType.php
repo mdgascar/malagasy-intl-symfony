@@ -20,7 +20,7 @@ final class PhoneNumberType extends Type
 {
     public const string NAME = 'mg_phone';
 
-    // "+" and at most 15 digits (ITU-T E.164).
+    /** "+" and at most 15 digits (ITU-T E.164). */
     private const int E164_MAX_LENGTH = 16;
 
     /**

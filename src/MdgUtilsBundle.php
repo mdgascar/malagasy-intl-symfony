@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mdgascar\MdgUtilsBundle;
 
+use Mdgascar\MdgUtils\Ariary\CurrencyDisplay;
 use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
 use Mdgascar\MdgUtils\Ariary\Grouping;
 use Mdgascar\MdgUtils\Ariary\SymbolPosition;
@@ -32,6 +33,7 @@ final class MdgUtilsBundle extends AbstractBundle
     private const string GROUPING = 'grouping';
     private const string SYMBOL_POSITION = 'symbol_position';
     private const string DECIMAL = 'decimal';
+    private const string CURRENCY_DISPLAY = 'currency_display';
 
     public function configure(DefinitionConfigurator $definition): void
     {
@@ -56,6 +58,11 @@ final class MdgUtilsBundle extends AbstractBundle
                             ->enumFqcn(DecimalSeparator::class)
                             ->defaultValue(DecimalSeparator::DEFAULT)
                         ->end()
+                        ->enumNode(self::CURRENCY_DISPLAY)
+                            ->info('symbol (Ar 1 500) or code, the ISO 4217 code (MGA 1 500).')
+                            ->enumFqcn(CurrencyDisplay::class)
+                            ->defaultValue(CurrencyDisplay::Symbol)
+                        ->end()
                     ->end()
                     ->validate()
                         ->ifTrue(self::sameGroupingAndDecimal(...))
@@ -71,12 +78,12 @@ final class MdgUtilsBundle extends AbstractBundle
     public function loadExtension(array $config, ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
         $services = $configurator->services();
-        // The config tree has already checked each option and turned it into its enum.
         $ariary = \is_array($config[self::ARIARY]) ? $config[self::ARIARY] : [];
         $services->set(AriaryOptions::class)->args([
             $ariary[self::GROUPING],
             $ariary[self::SYMBOL_POSITION],
             $ariary[self::DECIMAL],
+            $ariary[self::CURRENCY_DISPLAY],
         ]);
 
         if (class_exists(ConstraintValidator::class)) {
@@ -94,8 +101,6 @@ final class MdgUtilsBundle extends AbstractBundle
 
     public function prependExtension(ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
-        // The class can be installed without the bundle being enabled; only an enabled bundle
-        // accepts "doctrine" config.
         if (!$container->hasExtension(self::DOCTRINE)) {
             return;
         }
@@ -110,7 +115,7 @@ final class MdgUtilsBundle extends AbstractBundle
     }
 
     /**
-     * @param array{grouping: Grouping, symbol_position: SymbolPosition, decimal: DecimalSeparator} $ariary
+     * @param array{grouping: Grouping, symbol_position: SymbolPosition, decimal: DecimalSeparator, currency_display: CurrencyDisplay} $ariary
      */
     private static function sameGroupingAndDecimal(array $ariary): bool
     {

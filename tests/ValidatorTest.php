@@ -25,10 +25,10 @@ final class ValidatorTest extends KernelTestCase
 {
     private const string VALID_PHONE = '034 12 345 67';
     private const string FIXED_LINE_PHONE = '020 22 421 19';
-    // 031 is not assigned to any operator.
+    /** 031 is not assigned to any operator. */
     private const string UNKNOWN_OPERATOR_PHONE = '031 12 345 67';
     private const int JSON_AMOUNT = 1500;
-    // A dot is not a decimal point by default.
+    /** A dot is not a decimal point by default. */
     private const string DOT_DECIMAL_TEXT = '1.5';
 
     /**
