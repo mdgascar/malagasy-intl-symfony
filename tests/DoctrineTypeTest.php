@@ -24,13 +24,13 @@ final class DoctrineTypeTest extends KernelTestCase
     private const int PRECISION = 20;
     private const int SCALE = 2;
     private const string DECIMAL_TEXT = '1500.2';
-    // How most drivers return DECIMAL and integer columns.
+    /** How most drivers return DECIMAL and integer columns. */
     private const string DECIMAL_COLUMN_TEXT = '1500.20';
     private const string DECIMAL_DIGITS = '1500.2';
-    // More digits than a float holds: the column keeps them, and so does the type.
+    /** More digits than a float holds: the column keeps them, and so does the type. */
     private const string EXACT_COLUMN_TEXT = '2000000000000000.9';
     private const string INTEGER_TEXT = '1500';
-    // 031 is not assigned to any operator.
+    /** 031 is not assigned to any operator. */
     private const string UNKNOWN_OPERATOR_E164 = '+261311234567';
     private const string NEGATIVE_TEXT = '-1';
 
@@ -38,7 +38,6 @@ final class DoctrineTypeTest extends KernelTestCase
 
     protected function setUp(): void
     {
-        // Creating the connection registers the bundle's types; nothing connects to a database.
         $this->service($this->boot(), Connection::class);
         $this->platform = new SQLitePlatform();
     }

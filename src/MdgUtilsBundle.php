@@ -78,7 +78,6 @@ final class MdgUtilsBundle extends AbstractBundle
     public function loadExtension(array $config, ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
         $services = $configurator->services();
-        // The config tree has already checked each option and turned it into its enum.
         $ariary = \is_array($config[self::ARIARY]) ? $config[self::ARIARY] : [];
         $services->set(AriaryOptions::class)->args([
             $ariary[self::GROUPING],
@@ -102,8 +101,6 @@ final class MdgUtilsBundle extends AbstractBundle
 
     public function prependExtension(ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
-        // The class can be installed without the bundle being enabled; only an enabled bundle
-        // accepts "doctrine" config.
         if (!$container->hasExtension(self::DOCTRINE)) {
             return;
         }

@@ -48,7 +48,6 @@ final class TestKernel extends Kernel
 
     public function getCacheDir(): string
     {
-        // One cache per configuration, so each test kernel compiles its own container.
         return sys_get_temp_dir() . '/mdg-utils-bundle/' . md5(serialize([$this->mdgUtilsConfig, $this->minimal]));
     }
 

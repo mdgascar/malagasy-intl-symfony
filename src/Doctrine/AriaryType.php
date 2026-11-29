@@ -20,7 +20,7 @@ use Mdgascar\MdgUtils\MdgUtilsException;
 final class AriaryType extends Type
 {
     public const string NAME = 'mg_ariary';
-    // A DECIMAL column, as the driver returns it.
+    /** A DECIMAL column, as the driver returns it. */
     private const string COLUMN_DIGITS = '/^[0-9]+(?:\.[0-9]+)?$/D';
 
     /**
@@ -38,7 +38,6 @@ final class AriaryType extends Type
                 $value === null => null,
                 \is_int($value) => Ariary::fromInt($value),
                 \is_float($value) => Ariary::fromFloat($value),
-                // Most drivers return DECIMAL columns as text such as "1500.20": read it exactly.
                 \is_string($value) && preg_match(self::COLUMN_DIGITS, $value) === 1 => Ariary::fromText($value),
                 default => throw ValueNotConvertible::new($value, Ariary::class),
             };
