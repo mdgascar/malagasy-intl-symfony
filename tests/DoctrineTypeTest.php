@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Tests;
+namespace Mdgascar\MalagasyIntlBundle\Tests;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Types\Exception\InvalidType;
 use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
 use Doctrine\DBAL\Types\Type;
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Phone\Operator;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
-use Mdgascar\MdgUtilsBundle\Doctrine\AriaryType;
-use Mdgascar\MdgUtilsBundle\Doctrine\PhoneNumberType;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\PhoneNumber\Operator;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
+use Mdgascar\MalagasyIntlBundle\Doctrine\AriaryType;
+use Mdgascar\MalagasyIntlBundle\Doctrine\PhoneNumberType;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class DoctrineTypeTest extends KernelTestCase

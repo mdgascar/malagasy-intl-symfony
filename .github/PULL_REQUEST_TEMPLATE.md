@@ -6,7 +6,7 @@ Closes #
 
 ## Definition of done
 
-- [ ] Behaviour that belongs in every language goes to mdg-utils-spec and mdg-utils-php first; this package only wires it into Symfony
+- [ ] Behaviour that belongs in every language goes to malagasy-intl-spec and malagasy-intl-php first; this package only wires it into Symfony
 - [ ] `just test` passes
 - [ ] No lint, type or coverage errors (`just lint`)
 - [ ] Public API documented in the README with an example

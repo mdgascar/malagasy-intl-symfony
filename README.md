@@ -1,25 +1,25 @@
-# mdg-utils-bundle
+# malagasy-intl-symfony
 
-[![CI](https://github.com/mdgascar/mdg-utils-bundle/actions/workflows/ci.yml/badge.svg)](https://github.com/mdgascar/mdg-utils-bundle/actions/workflows/ci.yml)
-[![Packagist](https://img.shields.io/packagist/v/mdgascar/mdg-utils-bundle)](https://packagist.org/packages/mdgascar/mdg-utils-bundle)
+[![CI](https://github.com/mdgascar/malagasy-intl-symfony/actions/workflows/ci.yml/badge.svg)](https://github.com/mdgascar/malagasy-intl-symfony/actions/workflows/ci.yml)
+[![Packagist](https://img.shields.io/packagist/v/mdgascar/malagasy-intl-symfony)](https://packagist.org/packages/mdgascar/malagasy-intl-symfony)
 
 Symfony validation constraints, Twig filters and Doctrine types for Malagasy phone
 numbers, Ariary amounts, number words and dates. Symfony 7.4 LTS and 8, PHP 8.3+
 (Symfony 8 needs PHP 8.4).
 
-All the parsing and formatting comes from [mdgascar/mdg-utils](https://github.com/mdgascar/mdg-utils-php),
-which follows the shared [mdg-utils spec](https://github.com/mdgascar/mdg-utils-spec). This
+All the parsing and formatting comes from [mdgascar/malagasy-intl](https://github.com/mdgascar/malagasy-intl-php),
+which follows the shared [malagasy-intl spec](https://github.com/mdgascar/malagasy-intl-spec). This
 bundle only wires it into Symfony. Docs and playground:
-[mdgascar.github.io/mdg-utils-docs](https://mdgascar.github.io/mdg-utils-docs/).
+[mdgascar.github.io/malagasy-intl-docs](https://mdgascar.github.io/malagasy-intl-docs/).
 
 ```sh
-composer require mdgascar/mdg-utils-bundle
+composer require mdgascar/malagasy-intl-symfony
 ```
 
 With Symfony Flex the bundle is enabled for you. Otherwise add it to `config/bundles.php`:
 
 ```php
-Mdgascar\MdgUtilsBundle\MdgUtilsBundle::class => ['all' => true],
+Mdgascar\MalagasyIntlBundle\MalagasyIntlBundle::class => ['all' => true],
 ```
 
 Each part needs its library and is skipped without it: the constraints need
@@ -28,13 +28,13 @@ Each part needs its library and is skipped without it: the constraints need
 ## Requirements
 
 PHP 8.3, 8.4 or 8.5 with Symfony 7.4 LTS, or Symfony 8.x on PHP 8.4 and later. Full list:
-[Supported versions](https://mdgascar.github.io/mdg-utils-docs/docs/supported-versions/).
+[Supported versions](https://mdgascar.github.io/malagasy-intl-docs/docs/supported-versions/).
 
 ## Validation
 
 ```php
-use Mdgascar\MdgUtilsBundle\Validator\AriaryAmount;
-use Mdgascar\MdgUtilsBundle\Validator\MalagasyPhone;
+use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmount;
+use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhone;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final class OrderInput
@@ -65,8 +65,8 @@ The bundle registers two column types with DoctrineBundle.
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 
 #[ORM\Entity]
 class Order
@@ -106,15 +106,15 @@ the raw one (an int, phone text, an ISO date such as `2026-11-27`), and prints n
 `null`. The format names are the `PhoneNumberFormat`, `DateStyle` and `NumberSystem` values
 (`e164`, `international`, `national`; `short`, `medium`, `long`, `full`, `numeric`;
 `standard`, `traditional`); an
-unknown name throws `ValueError`. Invalid input throws `MdgUtilsException`.
+unknown name throws `ValueError`. Invalid input throws `MalagasyIntlException`.
 
 ## Configuration
 
 Only Ariary amounts have options:
 
 ```yaml
-# config/packages/mdg_utils.yaml
-mdg_utils:
+# config/packages/malagasy_intl.yaml
+malagasy_intl:
     ariary:
         grouping: space        # space (Ar 1 500), dot (Ar 1.500) or comma (Ar 1,500)
         symbol_position: before # before (Ar 1 500) or after (1 500 Ar)
@@ -130,7 +130,7 @@ character for grouping and decimal, fails when the container is built.
 ## Versioning
 
 This bundle has its own version number, following Semantic Versioning, and it says which
-`mdgascar/mdg-utils` versions it works with. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+`mdgascar/malagasy-intl` versions it works with. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 

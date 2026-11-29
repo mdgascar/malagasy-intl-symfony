@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle;
+namespace Mdgascar\MalagasyIntlBundle;
 
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Ariary\CurrencyDisplay;
-use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
-use Mdgascar\MdgUtils\Ariary\Grouping;
-use Mdgascar\MdgUtils\Ariary\SymbolPosition;
-use Mdgascar\MdgUtils\ErrorCode;
-use Mdgascar\MdgUtils\MdgUtilsException;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\CurrencyDisplay;
+use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
+use Mdgascar\MalagasyIntl\Ariary\Grouping;
+use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntl\ErrorCode;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
 
 /**
- * How the app writes and reads Ariary amounts: the `mdg_utils.ariary` config, as a service.
+ * How the app writes and reads Ariary amounts: the `malagasy_intl.ariary` config, as a service.
  *
  * Writing follows the configured grouping, symbol position, decimal separator and currency
  * display (symbol `Ar` or ISO code `MGA`). Reading
  * accepts every Malagasy separator (space or dot) unless the app writes English-style
  * amounts (`grouping: comma`), in which case it reads exactly that convention.
  */
-final readonly class AriaryOptions
+final readonly class AriaryFormatSettings
 {
     public function __construct(
         public Grouping $grouping = Grouping::DEFAULT,
@@ -30,7 +30,7 @@ final readonly class AriaryOptions
     ) {
         if ($grouping->value === $decimal->value) {
             throw new \InvalidArgumentException(\sprintf(
-                'mdg_utils.ariary: grouping and decimal cannot both be "%s".',
+                'malagasy_intl.ariary: grouping and decimal cannot both be "%s".',
                 $grouping->value,
             ));
         }
@@ -48,17 +48,17 @@ final readonly class AriaryOptions
      * Turns form or JSON input into an amount: an `Ariary`, a non-negative int or float, or
      * text such as `'Ar 1 500,50'` read with the configured convention.
      *
-     * @throws MdgUtilsException with the core error code, or `ErrorCode::InvalidType` for any
+     * @throws MalagasyIntlException with the core error code, or `ErrorCode::InvalidType` for any
      *                           other type
      */
-    public function read(mixed $value): Ariary
+    public function parse(mixed $value): Ariary
     {
         return match (true) {
             $value instanceof Ariary => $value,
             \is_int($value) => Ariary::fromInt($value),
             \is_float($value) => Ariary::fromFloat($value),
-            \is_string($value) => Ariary::parse($value, $this->readingGrouping(), $this->decimal),
-            default => throw new MdgUtilsException(
+            \is_string($value) => Ariary::parse($value, $this->groupingForReading(), $this->decimal),
+            default => throw new MalagasyIntlException(
                 ErrorCode::InvalidType,
                 \sprintf('An Ariary amount must be an Ariary, int, float or string, got %s.', get_debug_type($value)),
             ),
@@ -68,16 +68,16 @@ final readonly class AriaryOptions
     /**
      * Like `read()`, but returns `null` instead of throwing.
      */
-    public function tryRead(mixed $value): ?Ariary
+    public function tryParse(mixed $value): ?Ariary
     {
         try {
-            return $this->read($value);
-        } catch (MdgUtilsException) {
+            return $this->parse($value);
+        } catch (MalagasyIntlException) {
             return null;
         }
     }
 
-    private function readingGrouping(): ?Grouping
+    private function groupingForReading(): ?Grouping
     {
         return $this->grouping === Grouping::Comma ? Grouping::Comma : null;
     }

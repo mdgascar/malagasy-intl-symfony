@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Tests\App;
+namespace Mdgascar\MalagasyIntlBundle\Tests\App;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
-use Mdgascar\MdgUtilsBundle\MdgUtilsBundle;
+use Mdgascar\MalagasyIntlBundle\MalagasyIntlBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Bundle\TwigBundle\TwigBundle;
@@ -38,7 +38,7 @@ final class TestKernel extends Kernel
             yield new TwigBundle();
             yield new DoctrineBundle();
         }
-        yield new MdgUtilsBundle();
+        yield new MalagasyIntlBundle();
     }
 
     public function getProjectDir(): string
@@ -48,7 +48,7 @@ final class TestKernel extends Kernel
 
     public function getCacheDir(): string
     {
-        return sys_get_temp_dir() . '/mdg-utils-bundle/' . md5(serialize([$this->mdgUtilsConfig, $this->minimal]));
+        return sys_get_temp_dir() . '/malagasy-intl-symfony/' . md5(serialize([$this->mdgUtilsConfig, $this->minimal]));
     }
 
     public function getLogDir(): string
@@ -69,6 +69,6 @@ final class TestKernel extends Kernel
             $container->extension('twig', ['strict_variables' => true]);
             $container->extension('doctrine', ['dbal' => ['url' => 'sqlite:///:memory:']]);
         }
-        $container->extension('mdg_utils', $this->mdgUtilsConfig);
+        $container->extension('malagasy_intl', $this->mdgUtilsConfig);
     }
 }

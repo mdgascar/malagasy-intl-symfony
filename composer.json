@@ -1,5 +1,5 @@
 {
-    "name": "mdgascar/mdg-utils-bundle",
+    "name": "mdgascar/malagasy-intl-symfony",
     "description": "Symfony bundle: validation constraints, Twig filters and Doctrine types for Malagasy phone numbers, Ariary amounts, number words and dates.",
     "type": "symfony-bundle",
     "license": "MIT",
@@ -14,16 +14,16 @@
         "twig",
         "doctrine"
     ],
-    "homepage": "https://github.com/mdgascar/mdg-utils-bundle",
+    "homepage": "https://github.com/mdgascar/malagasy-intl-symfony",
     "support": {
-        "issues": "https://github.com/mdgascar/mdg-utils-bundle/issues",
-        "source": "https://github.com/mdgascar/mdg-utils-bundle",
-        "security": "https://github.com/mdgascar/mdg-utils-bundle/security/policy",
-        "docs": "https://mdgascar.github.io/mdg-utils-docs/"
+        "issues": "https://github.com/mdgascar/malagasy-intl-symfony/issues",
+        "source": "https://github.com/mdgascar/malagasy-intl-symfony",
+        "security": "https://github.com/mdgascar/malagasy-intl-symfony/security/policy",
+        "docs": "https://mdgascar.github.io/malagasy-intl-docs/"
     },
     "require": {
         "php": ">=8.3",
-        "mdgascar/mdg-utils": "^0.12",
+        "mdgascar/malagasy-intl": "^0.13",
         "symfony/config": "^7.4 || ^8.0",
         "symfony/dependency-injection": "^7.4 || ^8.0",
         "symfony/http-kernel": "^7.4 || ^8.0"
@@ -53,12 +53,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Mdgascar\\MdgUtilsBundle\\": "src/"
+            "Mdgascar\\MalagasyIntlBundle\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Mdgascar\\MdgUtilsBundle\\Tests\\": "tests/"
+            "Mdgascar\\MalagasyIntlBundle\\Tests\\": "tests/"
         }
     },
     "config": {

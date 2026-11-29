@@ -1,8 +1,26 @@
 # Changelog
 
-`mdgascar/mdg-utils-bundle` follows Semantic Versioning with its own version number.
+`mdgascar/malagasy-intl-symfony` (formerly `mdgascar/mdg-utils-bundle`) follows Semantic Versioning with its own version number.
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
+
+## 0.5.0
+
+Requires `mdgascar/malagasy-intl` ^0.13 (spec 0.12.0). **Breaking: renamed** so each name says
+what it does. Twig filters, constraints and Doctrine types keep their names and behaviour.
+
+| Before                                       | Now                                              |
+| -------------------------------------------- | ------------------------------------------------ |
+| Composer `mdgascar/mdg-utils-bundle`         | `mdgascar/malagasy-intl-symfony`                 |
+| namespace `Mdgascar\MdgUtilsBundle`          | `Mdgascar\MalagasyIntlBundle`                    |
+| `MdgUtilsBundle`                             | `MalagasyIntlBundle`                             |
+| `MdgUtilsExtension` (Twig)                   | `MalagasyIntlTwigExtension`                      |
+| config key `mdg_utils`, `config/packages/mdg_utils.yaml` | `malagasy_intl`, `config/packages/malagasy_intl.yaml` |
+| `AriaryOptions` (`read`, `tryRead`)          | `AriaryFormatSettings` (`parse`, `tryParse`)     |
+
+To upgrade: `composer remove mdgascar/mdg-utils-bundle && composer require
+mdgascar/malagasy-intl-symfony`, update `config/bundles.php`, and rename
+`config/packages/mdg_utils.yaml` to `malagasy_intl.yaml` with the key `malagasy_intl`.
 
 ## 0.4.0
 

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Doctrine;
+namespace Mdgascar\MalagasyIntlBundle\Doctrine;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Exception\InvalidType;
 use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
 use Doctrine\DBAL\Types\Type;
-use Mdgascar\MdgUtils\MdgUtilsException;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 
 /**
  * The `mg_phone` column type: a `PhoneNumber` stored as E.164 text (`+261341234567`).
@@ -41,7 +41,7 @@ final class PhoneNumberType extends Type
         }
         try {
             return PhoneNumber::parse($value);
-        } catch (MdgUtilsException $exception) {
+        } catch (MalagasyIntlException $exception) {
             throw ValueNotConvertible::new($value, PhoneNumber::class, null, $exception);
         }
     }

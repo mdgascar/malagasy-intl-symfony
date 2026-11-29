@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Tests;
+namespace Mdgascar\MalagasyIntlBundle\Tests;
 
-use Mdgascar\MdgUtilsBundle\Tests\App\TestKernel;
+use Mdgascar\MalagasyIntlBundle\Tests\App\TestKernel;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 

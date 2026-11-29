@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle;
+namespace Mdgascar\MalagasyIntlBundle;
 
-use Mdgascar\MdgUtils\Ariary\CurrencyDisplay;
-use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
-use Mdgascar\MdgUtils\Ariary\Grouping;
-use Mdgascar\MdgUtils\Ariary\SymbolPosition;
-use Mdgascar\MdgUtilsBundle\Doctrine\AriaryType;
-use Mdgascar\MdgUtilsBundle\Doctrine\PhoneNumberType;
-use Mdgascar\MdgUtilsBundle\Twig\MdgUtilsExtension;
-use Mdgascar\MdgUtilsBundle\Validator\AriaryAmountValidator;
-use Mdgascar\MdgUtilsBundle\Validator\MalagasyPhoneValidator;
+use Mdgascar\MalagasyIntl\Ariary\CurrencyDisplay;
+use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
+use Mdgascar\MalagasyIntl\Ariary\Grouping;
+use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntlBundle\Doctrine\AriaryType;
+use Mdgascar\MalagasyIntlBundle\Doctrine\PhoneNumberType;
+use Mdgascar\MalagasyIntlBundle\Twig\MalagasyIntlTwigExtension;
+use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmountValidator;
+use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhoneValidator;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -26,7 +26,7 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
  * Registers what the app has the libraries for: the validators with symfony/validator, the
  * Twig filters with twig/twig, and the Doctrine types when DoctrineBundle is enabled.
  */
-final class MdgUtilsBundle extends AbstractBundle
+final class MalagasyIntlBundle extends AbstractBundle
 {
     private const string DOCTRINE = 'doctrine';
     private const string ARIARY = 'ariary';
@@ -79,7 +79,7 @@ final class MdgUtilsBundle extends AbstractBundle
     {
         $services = $configurator->services();
         $ariary = \is_array($config[self::ARIARY]) ? $config[self::ARIARY] : [];
-        $services->set(AriaryOptions::class)->args([
+        $services->set(AriaryFormatSettings::class)->args([
             $ariary[self::GROUPING],
             $ariary[self::SYMBOL_POSITION],
             $ariary[self::DECIMAL],
@@ -89,12 +89,12 @@ final class MdgUtilsBundle extends AbstractBundle
         if (class_exists(ConstraintValidator::class)) {
             $services->set(MalagasyPhoneValidator::class)->tag('validator.constraint_validator');
             $services->set(AriaryAmountValidator::class)
-                ->args([service(AriaryOptions::class)])
+                ->args([service(AriaryFormatSettings::class)])
                 ->tag('validator.constraint_validator');
         }
         if (class_exists(AbstractExtension::class)) {
-            $services->set(MdgUtilsExtension::class)
-                ->args([service(AriaryOptions::class)])
+            $services->set(MalagasyIntlTwigExtension::class)
+                ->args([service(AriaryFormatSettings::class)])
                 ->tag('twig.extension');
         }
     }

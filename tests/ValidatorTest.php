@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Tests;
+namespace Mdgascar\MalagasyIntlBundle\Tests;
 
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Phone\PhoneLineType;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
-use Mdgascar\MdgUtilsBundle\AriaryOptions;
-use Mdgascar\MdgUtilsBundle\Validator\AriaryAmount;
-use Mdgascar\MdgUtilsBundle\Validator\AriaryAmountValidator;
-use Mdgascar\MdgUtilsBundle\Validator\MalagasyPhone;
-use Mdgascar\MdgUtilsBundle\Validator\MalagasyPhoneValidator;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
+use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
+use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmount;
+use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmountValidator;
+use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhone;
+use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhoneValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Component\Validator\Constraint;
@@ -123,7 +123,7 @@ final class ValidatorTest extends KernelTestCase
     public static function validators(): iterable
     {
         yield 'phone' => [new MalagasyPhoneValidator()];
-        yield 'ariary' => [new AriaryAmountValidator(new AriaryOptions())];
+        yield 'ariary' => [new AriaryAmountValidator(new AriaryFormatSettings())];
     }
 
     #[DataProvider('validators')]

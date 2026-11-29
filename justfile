@@ -1,4 +1,4 @@
-# mdg-utils-bundle: every command in one place. Run `just` to list them.
+# malagasy-intl-symfony: every command in one place. Run `just` to list them.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # List commands
