@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Tests;
+namespace Mdgascar\MalagasyIntlBundle\Tests;
 
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\MdgUtilsException;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
-use Mdgascar\MdgUtilsBundle\Twig\MdgUtilsExtension;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
+use Mdgascar\MalagasyIntlBundle\Twig\MalagasyIntlTwigExtension;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Twig\Environment;
 use Twig\Error\RuntimeError;
@@ -73,7 +73,7 @@ final class TwigTest extends KernelTestCase
             $this->render($this->twig(), '{{ v|mg_phone }}', '031 12 345 67');
             self::fail('Expected an exception');
         } catch (RuntimeError $error) {
-            self::assertInstanceOf(MdgUtilsException::class, $error->getPrevious());
+            self::assertInstanceOf(MalagasyIntlException::class, $error->getPrevious());
         }
     }
 
@@ -89,7 +89,7 @@ final class TwigTest extends KernelTestCase
 
     public function testWithoutTwigTheExtensionIsNotRegistered(): void
     {
-        self::assertFalse($this->boot([], minimal: true)->has(MdgUtilsExtension::class));
+        self::assertFalse($this->boot([], minimal: true)->has(MalagasyIntlTwigExtension::class));
     }
 
     /**

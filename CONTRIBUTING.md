@@ -1,4 +1,4 @@
-# Contributing to mdg-utils-bundle
+# Contributing to malagasy-intl-symfony
 
 The [organisation guide](https://github.com/mdgascar/.github/blob/main/CONTRIBUTING.md)
 and [Code of Conduct](https://github.com/mdgascar/.github/blob/main/CODE_OF_CONDUCT.md)
@@ -6,16 +6,16 @@ apply too.
 
 ## Where a change belongs
 
-This package only connects [mdgascar/mdg-utils](https://github.com/mdgascar/mdg-utils-php)
+This package only connects [mdgascar/malagasy-intl](https://github.com/mdgascar/malagasy-intl-php)
 to Symfony. A wrong word, phone prefix, amount or date is a core issue: report it in
-[mdg-utils-spec](https://github.com/mdgascar/mdg-utils-spec) first. Changes here are about
+[malagasy-intl-spec](https://github.com/mdgascar/malagasy-intl-spec) first. Changes here are about
 the Symfony side: constraints, Twig filters, Doctrine types, config and translations.
 
 ## Set up
 
 ```sh
-git clone https://github.com/mdgascar/mdg-utils-bundle.git
-cd mdg-utils-bundle
+git clone https://github.com/mdgascar/malagasy-intl-symfony.git
+cd malagasy-intl-symfony
 just setup
 ```
 

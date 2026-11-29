@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Tests;
+namespace Mdgascar\MalagasyIntlBundle\Tests;
 
-use Mdgascar\MdgUtils\Ariary\CurrencyDisplay;
-use Mdgascar\MdgUtils\Ariary\DecimalSeparator;
-use Mdgascar\MdgUtils\Ariary\Grouping;
-use Mdgascar\MdgUtils\Ariary\SymbolPosition;
-use Mdgascar\MdgUtilsBundle\AriaryOptions;
+use Mdgascar\MalagasyIntl\Ariary\CurrencyDisplay;
+use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
+use Mdgascar\MalagasyIntl\Ariary\Grouping;
+use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 
 final class ConfigTest extends KernelTestCase
 {
     public function testWithoutConfigTheCoreDefaultsApply(): void
     {
-        $options = $this->service($this->boot(), AriaryOptions::class);
+        $options = $this->service($this->boot(), AriaryFormatSettings::class);
 
         self::assertSame(Grouping::Space, $options->grouping);
         self::assertSame(SymbolPosition::Before, $options->symbolPosition);
@@ -26,7 +26,7 @@ final class ConfigTest extends KernelTestCase
     {
         $options = $this->service(
             $this->boot(['ariary' => ['grouping' => 'comma', 'symbol_position' => 'after', 'decimal' => 'dot', 'currency_display' => 'code']]),
-            AriaryOptions::class,
+            AriaryFormatSettings::class,
         );
 
         self::assertSame(Grouping::Comma, $options->grouping);
@@ -38,7 +38,7 @@ final class ConfigTest extends KernelTestCase
     public function testAnUnknownValueFailsWhenTheContainerIsBuilt(): void
     {
         $this->expectException(InvalidConfigurationException::class);
-        $this->expectExceptionMessage('The value "tab" is not allowed for path "mdg_utils.ariary.grouping"');
+        $this->expectExceptionMessage('The value "tab" is not allowed for path "malagasy_intl.ariary.grouping"');
 
         $this->boot(['ariary' => ['grouping' => 'tab']]);
     }
@@ -54,8 +54,8 @@ final class ConfigTest extends KernelTestCase
     public function testTheOptionsObjectAlsoRejectsTheSameGroupingAndDecimal(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('mdg_utils.ariary: grouping and decimal cannot both be "comma".');
+        $this->expectExceptionMessage('malagasy_intl.ariary: grouping and decimal cannot both be "comma".');
 
-        new AriaryOptions(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Comma);
+        new AriaryFormatSettings(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Comma);
     }
 }

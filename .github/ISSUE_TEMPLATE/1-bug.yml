@@ -17,7 +17,7 @@ body:
     id: language
     attributes:
       label: Package and PHP version
-      placeholder: "mdgascar/mdg-utils-bundle 0.1.0, Symfony 8.1, PHP 8.4"
+      placeholder: "mdgascar/malagasy-intl-symfony 0.1.0, Symfony 8.1, PHP 8.4"
     validations:
       required: true
   - type: textarea

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Twig;
+namespace Mdgascar\MalagasyIntlBundle\Twig;
 
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\Date\DateStyle;
-use Mdgascar\MdgUtils\Date\MalagasyDate;
-use Mdgascar\MdgUtils\Date\MalagasyDateTime;
-use Mdgascar\MdgUtils\Date\MalagasyTime;
-use Mdgascar\MdgUtils\Phone\PhoneNumber;
-use Mdgascar\MdgUtils\Phone\PhoneNumberFormat;
-use Mdgascar\MdgUtils\Words\NumberSystem;
-use Mdgascar\MdgUtils\Words\NumberWords;
-use Mdgascar\MdgUtilsBundle\AriaryOptions;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\DateTime\DateStyle;
+use Mdgascar\MalagasyIntl\DateTime\MalagasyDate;
+use Mdgascar\MalagasyIntl\DateTime\MalagasyDateTime;
+use Mdgascar\MalagasyIntl\DateTime\MalagasyTime;
+use Mdgascar\MalagasyIntl\NumberWords\NumberSystem;
+use Mdgascar\MalagasyIntl\NumberWords\NumberWords;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
+use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumberFormat;
+use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 
@@ -21,15 +21,15 @@ use Twig\TwigFilter;
  * The `ariary`, `mg_phone`, `mg_spell` and `mg_date` filters. Each takes the typed value or
  * the raw one an app usually has at hand, and prints `''` for `null`.
  *
- * Invalid input throws `MdgUtilsException`, like the core: a wrong value in a template is a
+ * Invalid input throws `MalagasyIntlException`, like the core: a wrong value in a template is a
  * bug to see, not text to hide.
  */
-final class MdgUtilsExtension extends AbstractExtension
+final class MalagasyIntlTwigExtension extends AbstractExtension
 {
     private const string NOTHING = '';
 
     public function __construct(
-        private readonly AriaryOptions $ariary,
+        private readonly AriaryFormatSettings $ariary,
     ) {}
 
     public function getFilters(): array
@@ -50,7 +50,7 @@ final class MdgUtilsExtension extends AbstractExtension
      */
     public function ariary(Ariary|int|float|null $amount): string
     {
-        return $amount === null ? self::NOTHING : $this->ariary->format($this->ariary->read($amount));
+        return $amount === null ? self::NOTHING : $this->ariary->format($this->ariary->parse($amount));
     }
 
     /**

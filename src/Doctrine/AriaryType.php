@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Doctrine;
+namespace Mdgascar\MalagasyIntlBundle\Doctrine;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Exception\InvalidType;
 use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
 use Doctrine\DBAL\Types\Type;
-use Mdgascar\MdgUtils\Ariary\Ariary;
-use Mdgascar\MdgUtils\MdgUtilsException;
+use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
 
 /**
  * The `mg_ariary` column type: an `Ariary` stored in a DECIMAL column. Set `precision` and
@@ -41,7 +41,7 @@ final class AriaryType extends Type
                 \is_string($value) && preg_match(self::COLUMN_DIGITS, $value) === 1 => Ariary::fromText($value),
                 default => throw ValueNotConvertible::new($value, Ariary::class),
             };
-        } catch (MdgUtilsException $exception) {
+        } catch (MalagasyIntlException $exception) {
             throw ValueNotConvertible::new($value, Ariary::class, null, $exception);
         }
     }

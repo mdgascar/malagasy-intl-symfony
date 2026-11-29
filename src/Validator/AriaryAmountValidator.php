@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Mdgascar\MdgUtilsBundle\Validator;
+namespace Mdgascar\MalagasyIntlBundle\Validator;
 
-use Mdgascar\MdgUtilsBundle\AriaryOptions;
+use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
@@ -12,7 +12,7 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 final class AriaryAmountValidator extends ConstraintValidator
 {
     public function __construct(
-        private readonly AriaryOptions $options,
+        private readonly AriaryFormatSettings $settings,
     ) {}
 
     public function validate(mixed $value, Constraint $constraint): void
@@ -20,7 +20,7 @@ final class AriaryAmountValidator extends ConstraintValidator
         if (!$constraint instanceof AriaryAmount) {
             throw new UnexpectedTypeException($constraint, AriaryAmount::class);
         }
-        if ($value === null || $value === '' || $this->options->tryRead($value) !== null) {
+        if ($value === null || $value === '' || $this->settings->tryParse($value) !== null) {
             return;
         }
         $this->context->buildViolation($constraint->message)

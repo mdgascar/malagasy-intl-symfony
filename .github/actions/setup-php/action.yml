@@ -1,4 +1,4 @@
-name: Set up mdg-utils-bundle PHP
+name: Set up malagasy-intl-symfony PHP
 description: Install PHP with Xdebug and resolve dependencies for that PHP and Symfony version.
 inputs:
   php-version:
