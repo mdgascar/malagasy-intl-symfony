@@ -79,6 +79,6 @@ final readonly class AriaryFormatSettings
 
     private function groupingForReading(): ?Grouping
     {
-        return $this->grouping === Grouping::Comma ? Grouping::Comma : null;
+        return \in_array($this->grouping, [Grouping::Comma, Grouping::None], true) ? $this->grouping : null;
     }
 }
