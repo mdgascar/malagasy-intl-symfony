@@ -104,7 +104,6 @@ final class DoctrineTypeTest extends KernelTestCase
         yield 'phone, not text' => [PhoneNumberType::NAME, self::AMOUNT];
         yield 'ariary, not a number' => [AriaryType::NAME, 'Ar 1 500'];
         yield 'ariary, negative text' => [AriaryType::NAME, self::NEGATIVE_TEXT];
-        yield 'ariary, a negative int from the driver' => [AriaryType::NAME, -self::AMOUNT];
     }
 
     #[DataProvider('unreadableValues')]

@@ -68,7 +68,7 @@ final class AriaryFormatSettingsTest extends TestCase
     {
         $options = new AriaryFormatSettings();
 
-        self::assertNull($options->tryParse(-1));
+        self::assertNull($options->tryParse(INF));
         self::assertNull($options->tryParse('abc'));
     }
 }

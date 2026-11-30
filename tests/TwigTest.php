@@ -32,8 +32,8 @@ final class TwigTest extends KernelTestCase
      */
     public static function filters(): iterable
     {
-        yield 'ariary from an int' => ['{{ v|ariary }}', self::AMOUNT, self::nbsp('Ar 1 500')];
-        yield 'ariary from an Ariary' => ['{{ v|ariary }}', Ariary::fromFloat(self::DECIMAL_AMOUNT), self::nbsp('Ar 1 500,5')];
+        yield 'ariary from an int' => ['{{ v|ariary }}', self::AMOUNT, self::nbsp('1 500 Ar')];
+        yield 'ariary from an Ariary' => ['{{ v|ariary }}', Ariary::fromFloat(self::DECIMAL_AMOUNT), self::nbsp('1 500,5 Ar')];
         yield 'phone from text' => ['{{ v|mg_phone }}', self::E164, '034 12 345 67'];
         yield 'phone with a format' => ["{{ v|mg_phone('international') }}", PhoneNumber::parse(self::E164), '+261 34 12 345 67'];
         yield 'words from an int' => ['{{ v|mg_spell }}', self::WORDS_NUMBER, 'iraika amby roapolo'];

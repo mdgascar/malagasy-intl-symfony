@@ -4,6 +4,12 @@
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
 
+## 0.8.0
+
+Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are written with
+the symbol after them by default (`1 500 Ar`); set `symbol_position` to `before` to keep
+`Ar 1 500`. Negative amounts are written and accepted (`-1 500 Ar`).
+
 ## 0.7.0
 
 Requires `mdgascar/malagasy-intl` ^0.15 (spec 0.14.0). New grouping value `none`: amounts are
