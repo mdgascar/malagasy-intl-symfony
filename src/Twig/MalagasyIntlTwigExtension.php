@@ -44,6 +44,8 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
             new TwigFilter('mg_date', $this->date(...)),
             new TwigFilter('mg_time', $this->time(...)),
             new TwigFilter('mg_datetime', $this->dateTime(...)),
+            new TwigFilter('mg_phone_input', $this->phoneInput(...)),
+            new TwigFilter('mg_amount_input', $this->amountInput(...)),
         ];
     }
 
@@ -146,5 +148,23 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
     private static function choice(string $enum, \BackedEnum|string $value): \BackedEnum
     {
         return \is_string($value) ? $enum::from($value) : $value;
+    }
+
+    /**
+     * `{{ form.phone|mg_phone_input }}` prints a phone field as typed, grouped like a number:
+     * `034 12 34`.
+     */
+    public function phoneInput(?string $text): string
+    {
+        return $text === null ? self::NOTHING : PhoneNumber::formatInput($text);
+    }
+
+    /**
+     * `{{ form.total|mg_amount_input }}` prints an amount field as typed, grouped with the
+     * configured separators: `1 500`.
+     */
+    public function amountInput(?string $text): string
+    {
+        return $text === null ? self::NOTHING : $this->ariary->formatInput($text);
     }
 }

@@ -22,6 +22,8 @@ time after a date, seconds, `9h30`, a time zone (read in Madagascar time, UTC+3)
 
 The core `Malagasy` facade is a public service with your `ariary` config: type-hint `Malagasy` in a constructor, or `$container->get(Malagasy::class)`.
 
+New constraint `MalagasyText(ReadableText::Date)` (also `Words`, `Ordinal`, `Time`, `DateTime`, with `ReadableText` from the core) for text the core reads, in digits or Malagasy words, with English and French messages. New Twig filters `mg_phone_input` and `mg_amount_input` group a field as the user types.
+
 ## 0.8.0
 
 Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are written with

@@ -15,6 +15,7 @@ use Mdgascar\MalagasyIntlBundle\Doctrine\PhoneNumberType;
 use Mdgascar\MalagasyIntlBundle\Twig\MalagasyIntlTwigExtension;
 use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmountValidator;
 use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhoneValidator;
+use Mdgascar\MalagasyIntlBundle\Validator\MalagasyTextValidator;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -92,6 +93,7 @@ final class MalagasyIntlBundle extends AbstractBundle
 
         if (class_exists(ConstraintValidator::class)) {
             $services->set(MalagasyPhoneValidator::class)->tag('validator.constraint_validator');
+            $services->set(MalagasyTextValidator::class)->tag('validator.constraint_validator');
             $services->set(AriaryAmountValidator::class)
                 ->args([service(AriaryFormatSettings::class)])
                 ->tag('validator.constraint_validator');

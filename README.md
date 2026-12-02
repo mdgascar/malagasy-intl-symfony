@@ -54,6 +54,11 @@ final class OrderInput
 | `MalagasyPhone`                              | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line), a `PhoneNumber`                             | `031 12 345 67` (no operator), anything not text              |
 | `MalagasyPhone(type: PhoneLineType::Mobile)` | `034 12 345 67`                                                                                                 | `020 22 421 19` (fixed line)                                  |
 | `AriaryAmount`                               | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON, an `Ariary`; negatives only with `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `MalagasyText(ReadableText::Words)`          | `iraika amby roapolo`                                                                                           | `abc`                                                         |
+| `MalagasyText(ReadableText::Ordinal)`        | `fahatelo`                                                                                                      | `telo`                                                        |
+| `MalagasyText(ReadableText::Date)`           | `2026-11-23`, `23 Novambra 2026`                                                                                | `2026-02-30`                                                  |
+| `MalagasyText(ReadableText::Time)`           | `14:30`, `amin'ny roa ora sy telopolo minitra tolakandro`                                                       | `25:00`                                                       |
+| `MalagasyText(ReadableText::DateTime)`       | `2026-11-23T14:30`                                                                                              | `2026-11-23`                                                  |
 
 `null` and `''` pass, as with Symfony's own constraints: add `NotBlank` to require a value.
 Messages come in English and French (domain `validators`) and can be changed per use with
@@ -98,6 +103,8 @@ parse). A stored value that is not a valid number or amount fails with Doctrine'
 {{ 3|mg_ordinal }}                          {# fahatelo #}
 {{ '14:30'|mg_time }}                       {# amin'ny roa ora sy telopolo minitra tolakandro #}
 {{ order.createdAt|mg_datetime }}           {# 23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro #}
+{{ form.phone|mg_phone_input }}           {# 034 12 34: a phone field as typed #}
+{{ form.total|mg_amount_input }}          {# 1 500: an amount field as typed #}
 {{ 30000000|mg_spell('traditional') }}      {# telo safatsiroa #}
 {{ order.createdAt|mg_date }}               {# 27 Novambra 2026 #}
 {{ order.createdAt|mg_date('numeric') }}    {# 27/11/2026 #}
