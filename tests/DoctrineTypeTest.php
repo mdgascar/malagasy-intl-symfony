@@ -84,6 +84,7 @@ final class DoctrineTypeTest extends KernelTestCase
         yield 'an int from the driver' => [self::AMOUNT, self::INTEGER_TEXT];
         yield 'a float from the driver' => [self::DECIMAL_AMOUNT, self::DECIMAL_DIGITS];
         yield 'a decimal column beyond any float' => [self::EXACT_COLUMN_TEXT, self::EXACT_COLUMN_TEXT];
+        yield 'negative decimal text' => [self::NEGATIVE_TEXT, self::NEGATIVE_TEXT];
     }
 
     #[DataProvider('storedAmounts')]
@@ -103,7 +104,7 @@ final class DoctrineTypeTest extends KernelTestCase
         yield 'phone, not an operator' => [PhoneNumberType::NAME, self::UNKNOWN_OPERATOR_E164];
         yield 'phone, not text' => [PhoneNumberType::NAME, self::AMOUNT];
         yield 'ariary, not a number' => [AriaryType::NAME, 'Ar 1 500'];
-        yield 'ariary, negative text' => [AriaryType::NAME, self::NEGATIVE_TEXT];
+        yield 'ariary, an infinite float from the driver' => [AriaryType::NAME, INF];
     }
 
     #[DataProvider('unreadableValues')]

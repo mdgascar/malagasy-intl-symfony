@@ -51,7 +51,7 @@ final class OrderInput
 | --- | --- | --- |
 | `MalagasyPhone` | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line), a `PhoneNumber` | `031 12 345 67` (no operator), anything not text |
 | `MalagasyPhone(type: PhoneLineType::Mobile)` | `034 12 345 67` | `020 22 421 19` (fixed line) |
-| `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON, an `Ariary` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON, an `Ariary`; negatives only with `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
 
 `null` and `''` pass, as with Symfony's own constraints: add `NotBlank` to require a value.
 Messages come in English and French (domain `validators`) and can be changed per use with

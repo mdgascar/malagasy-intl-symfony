@@ -22,12 +22,16 @@ final class AriaryAmount extends Constraint
 
     public string $message = 'This value is not a valid Ariary amount.';
 
+    /** Negative amounts fail unless this is `AllowedSign::Any`. */
+    public AllowedSign $sign = AllowedSign::NotNegative;
+
     /**
      * @param list<string>|null $groups
      */
-    public function __construct(?string $message = null, ?array $groups = null, mixed $payload = null)
+    public function __construct(?string $message = null, ?array $groups = null, mixed $payload = null, ?AllowedSign $sign = null)
     {
         parent::__construct(null, $groups, $payload);
         $this->message = $message ?? $this->message;
+        $this->sign = $sign ?? $this->sign;
     }
 }
