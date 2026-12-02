@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyIntlBundle\Tests;
 
+use Mdgascar\MalagasyIntl\Ariary\AllowedSign;
 use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
-use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
-use Mdgascar\MalagasyIntlBundle\Validator\AllowedSign;
 use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmount;
 use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmountValidator;
 use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhone;

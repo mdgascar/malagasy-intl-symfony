@@ -12,6 +12,14 @@ and phone numbers also accept the forms databases and APIs write: one-digit mont
 time after a date, seconds, `9h30`, a time zone (read in Madagascar time, UTC+3), a `(0)` after
 `+261` and a phone number stored as a number.
 
+**Breaking:** two classes moved into the core, so Laravel and Symfony share one copy.
+
+| Before                                                       | Now                                                 |
+| ------------------------------------------------------------ | --------------------------------------------------- |
+| `Mdgascar\MalagasyIntlBundle\AriaryFormatSettings`           | `Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings` |
+| `Mdgascar\MalagasyIntlBundle\Validator\AllowedSign`          | `Mdgascar\MalagasyIntl\Ariary\AllowedSign`          |
+| `InvalidArgumentException` for the same grouping and decimal | `MalagasyIntlException` with `INVALID_TYPE`         |
+
 ## 0.8.0
 
 Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are written with
@@ -38,14 +46,14 @@ the day change at night (`alina` 0–3 and 20–23, `hariva` 18–19).
 Requires `mdgascar/malagasy-intl` ^0.13 (spec 0.12.0). **Breaking: renamed** so each name says
 what it does. Twig filters, constraints and Doctrine types keep their names and behaviour.
 
-| Before                                       | Now                                              |
-| -------------------------------------------- | ------------------------------------------------ |
-| Composer `mdgascar/mdg-utils-bundle`         | `mdgascar/malagasy-intl-symfony`                 |
-| namespace `Mdgascar\MdgUtilsBundle`          | `Mdgascar\MalagasyIntlBundle`                    |
-| `MdgUtilsBundle`                             | `MalagasyIntlBundle`                             |
-| `MdgUtilsExtension` (Twig)                   | `MalagasyIntlTwigExtension`                      |
+| Before                                                   | Now                                                   |
+| -------------------------------------------------------- | ----------------------------------------------------- |
+| Composer `mdgascar/mdg-utils-bundle`                     | `mdgascar/malagasy-intl-symfony`                      |
+| namespace `Mdgascar\MdgUtilsBundle`                      | `Mdgascar\MalagasyIntlBundle`                         |
+| `MdgUtilsBundle`                                         | `MalagasyIntlBundle`                                  |
+| `MdgUtilsExtension` (Twig)                               | `MalagasyIntlTwigExtension`                           |
 | config key `mdg_utils`, `config/packages/mdg_utils.yaml` | `malagasy_intl`, `config/packages/malagasy_intl.yaml` |
-| `AriaryOptions` (`read`, `tryRead`)          | `AriaryFormatSettings` (`parse`, `tryParse`)     |
+| `AriaryOptions` (`read`, `tryRead`)                      | `AriaryFormatSettings` (`parse`, `tryParse`)          |
 
 To upgrade: `composer remove mdgascar/mdg-utils-bundle && composer require
 mdgascar/malagasy-intl-symfony`, update `config/bundles.php`, and rename

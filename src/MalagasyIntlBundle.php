@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyIntlBundle;
 
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Ariary\CurrencyDisplay;
 use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;

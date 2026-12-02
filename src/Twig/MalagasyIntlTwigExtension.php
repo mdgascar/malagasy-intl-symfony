@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mdgascar\MalagasyIntlBundle\Twig;
 
 use Mdgascar\MalagasyIntl\Ariary\Ariary;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\DateTime\DateStyle;
 use Mdgascar\MalagasyIntl\DateTime\MalagasyDate;
 use Mdgascar\MalagasyIntl\DateTime\MalagasyDateTime;
@@ -13,7 +14,6 @@ use Mdgascar\MalagasyIntl\NumberWords\NumberSystem;
 use Mdgascar\MalagasyIntl\NumberWords\NumberWords;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumberFormat;
-use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 

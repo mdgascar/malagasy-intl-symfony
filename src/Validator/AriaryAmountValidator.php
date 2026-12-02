@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyIntlBundle\Validator;
 
-use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Ariary\AllowedSign;
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
@@ -14,8 +15,6 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
  */
 final class AriaryAmountValidator extends ConstraintValidator
 {
-    private const string MINUS = '-';
-
     public function __construct(
         private readonly AriaryFormatSettings $settings,
     ) {}
@@ -38,8 +37,6 @@ final class AriaryAmountValidator extends ConstraintValidator
 
     private function isAccepted(mixed $value, AllowedSign $sign): bool
     {
-        $amount = $this->settings->tryParse($value);
-
-        return $amount !== null && ($sign === AllowedSign::Any || !str_starts_with($amount->digits, self::MINUS));
+        return $sign->accepts($this->settings->tryParse($value));
     }
 }
