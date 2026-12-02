@@ -18,7 +18,7 @@ final class ConfigTest extends KernelTestCase
         $options = $this->service($this->boot(), AriaryFormatSettings::class);
 
         self::assertSame(Grouping::Space, $options->grouping);
-        self::assertSame(SymbolPosition::Before, $options->symbolPosition);
+        self::assertSame(SymbolPosition::After, $options->symbolPosition);
         self::assertSame(DecimalSeparator::Comma, $options->decimal);
     }
 

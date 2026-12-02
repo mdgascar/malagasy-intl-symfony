@@ -46,7 +46,7 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
     }
 
     /**
-     * `{{ order.total|ariary }}` prints `Ar 1 500` with the default config.
+     * `{{ order.total|ariary }}` prints `1 500 Ar` with the default config.
      */
     public function ariary(Ariary|int|float|null $amount): string
     {

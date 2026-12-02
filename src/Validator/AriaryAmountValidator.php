@@ -11,6 +11,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class AriaryAmountValidator extends ConstraintValidator
 {
+    private const string MINUS = '-';
+
     public function __construct(
         private readonly AriaryFormatSettings $settings,
     ) {}
@@ -20,7 +22,11 @@ final class AriaryAmountValidator extends ConstraintValidator
         if (!$constraint instanceof AriaryAmount) {
             throw new UnexpectedTypeException($constraint, AriaryAmount::class);
         }
-        if ($value === null || $value === '' || $this->settings->tryParse($value) !== null) {
+        if ($value === null || $value === '') {
+            return;
+        }
+        $amount = $this->settings->tryParse($value);
+        if ($amount !== null && ($constraint->sign === AllowedSign::Any || !str_starts_with($amount->digits, self::MINUS))) {
             return;
         }
         $this->context->buildViolation($constraint->message)

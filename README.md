@@ -51,7 +51,7 @@ final class OrderInput
 | --- | --- | --- |
 | `MalagasyPhone` | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line), a `PhoneNumber` | `031 12 345 67` (no operator), anything not text |
 | `MalagasyPhone(type: PhoneLineType::Mobile)` | `034 12 345 67` | `020 22 421 19` (fixed line) |
-| `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON, an `Ariary` | `-1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON, an `Ariary`; negatives only with `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
 
 `null` and `''` pass, as with Symfony's own constraints: add `NotBlank` to require a value.
 Messages come in English and French (domain `validators`) and can be changed per use with
@@ -89,7 +89,7 @@ parse). A stored value that is not a valid number or amount fails with Doctrine'
 ## Twig
 
 ```twig
-{{ order.total|ariary }}                    {# Ar 1 500 #}
+{{ order.total|ariary }}                    {# 1 500 Ar #}
 {{ order.phone|mg_phone }}                  {# 034 12 345 67 #}
 {{ order.phone|mg_phone('international') }} {# +261 34 12 345 67 #}
 {{ 2026|mg_spell }}                         {# enina amby roapolo sy roa arivo #}
@@ -116,10 +116,10 @@ Only Ariary amounts have options:
 # config/packages/malagasy_intl.yaml
 malagasy_intl:
     ariary:
-        grouping: space        # space (Ar 1 500), dot (Ar 1.500), comma (Ar 1,500) or none (Ar 1500)
-        symbol_position: before # before (Ar 1 500) or after (1 500 Ar)
-        decimal: comma         # comma (Ar 1 500,50) or dot
-        currency_display: symbol # symbol (Ar 1 500) or code (MGA 1 500)
+        grouping: space        # space (1 500 Ar), dot (1.500 Ar), comma (1,500 Ar) or none (1500 Ar)
+        symbol_position: after # after (1 500 Ar, the default) or before (Ar 1 500)
+        decimal: comma         # comma (1 500,50 Ar) or dot
+        currency_display: symbol # symbol (1 500 Ar) or code (1 500 MGA)
 ```
 
 The `ariary` filter writes with these options. `AriaryAmount` reads every Malagasy

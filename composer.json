@@ -23,7 +23,7 @@
     },
     "require": {
         "php": ">=8.3",
-        "mdgascar/malagasy-intl": "^0.15",
+        "mdgascar/malagasy-intl": "^0.16",
         "symfony/config": "^7.4 || ^8.0",
         "symfony/dependency-injection": "^7.4 || ^8.0",
         "symfony/http-kernel": "^7.4 || ^8.0"

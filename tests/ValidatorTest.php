@@ -8,6 +8,7 @@ use Mdgascar\MalagasyIntl\Ariary\Ariary;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneLineType;
 use Mdgascar\MalagasyIntl\PhoneNumber\PhoneNumber;
 use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
+use Mdgascar\MalagasyIntlBundle\Validator\AllowedSign;
 use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmount;
 use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmountValidator;
 use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhone;
@@ -52,6 +53,7 @@ final class ValidatorTest extends KernelTestCase
         yield 'ariary, an Ariary' => [new AriaryAmount(), Ariary::fromInt(self::JSON_AMOUNT), true];
         yield 'ariary, null' => [new AriaryAmount(), null, true];
         yield 'ariary, negative' => [new AriaryAmount(), -self::JSON_AMOUNT, false];
+        yield 'ariary, negative allowed' => [new AriaryAmount(sign: AllowedSign::Any), -self::JSON_AMOUNT, true];
         yield 'ariary, a dot is not a decimal point' => [new AriaryAmount(), self::DOT_DECIMAL_TEXT, false];
     }
 

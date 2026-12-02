@@ -24,7 +24,7 @@ final readonly class AriaryFormatSettings
 {
     public function __construct(
         public Grouping $grouping = Grouping::DEFAULT,
-        public SymbolPosition $symbolPosition = SymbolPosition::Before,
+        public SymbolPosition $symbolPosition = SymbolPosition::DEFAULT,
         public DecimalSeparator $decimal = DecimalSeparator::DEFAULT,
         public CurrencyDisplay $currencyDisplay = CurrencyDisplay::Symbol,
     ) {
@@ -37,7 +37,7 @@ final readonly class AriaryFormatSettings
     }
 
     /**
-     * Example: with the default config, `format(Ariary::fromInt(1500))` returns `'Ar 1 500'`.
+     * Example: with the default config, `format(Ariary::fromInt(1500))` returns `1 500 Ar`.
      */
     public function format(Ariary $amount): string
     {
