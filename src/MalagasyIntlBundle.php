@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyIntlBundle;
 
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Ariary\CurrencyDisplay;
 use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;
 use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntl\Malagasy;
 use Mdgascar\MalagasyIntlBundle\Doctrine\AriaryType;
 use Mdgascar\MalagasyIntlBundle\Doctrine\PhoneNumberType;
 use Mdgascar\MalagasyIntlBundle\Twig\MalagasyIntlTwigExtension;
 use Mdgascar\MalagasyIntlBundle\Validator\AriaryAmountValidator;
 use Mdgascar\MalagasyIntlBundle\Validator\MalagasyPhoneValidator;
+use Mdgascar\MalagasyIntlBundle\Validator\MalagasyTextValidator;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -44,22 +47,22 @@ final class MalagasyIntlBundle extends AbstractBundle
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->enumNode(self::GROUPING)
-                            ->info('Thousands separator: space (Ar 1 500), dot (Ar 1.500), comma (Ar 1,500, English style; amounts are then read in that style only) or none (Ar 1500, read with no separator at all).')
+                            ->info('Thousands separator: space (1 500 Ar), dot (1.500 Ar), comma (1,500 Ar, English style; amounts are then read in that style only) or none (1500 Ar, read with no separator at all).')
                             ->enumFqcn(Grouping::class)
                             ->defaultValue(Grouping::DEFAULT)
                         ->end()
                         ->enumNode(self::SYMBOL_POSITION)
-                            ->info('before (Ar 1 500) or after (1 500 Ar).')
+                            ->info('after (1 500 Ar, the default) or before (Ar 1 500).')
                             ->enumFqcn(SymbolPosition::class)
-                            ->defaultValue(SymbolPosition::Before)
+                            ->defaultValue(SymbolPosition::DEFAULT)
                         ->end()
                         ->enumNode(self::DECIMAL)
-                            ->info('Decimal separator: comma (Ar 1 500,50) or dot. It must differ from the grouping.')
+                            ->info('Decimal separator: comma (1 500,50 Ar) or dot. It must differ from the grouping.')
                             ->enumFqcn(DecimalSeparator::class)
                             ->defaultValue(DecimalSeparator::DEFAULT)
                         ->end()
                         ->enumNode(self::CURRENCY_DISPLAY)
-                            ->info('symbol (Ar 1 500) or code, the ISO 4217 code (MGA 1 500).')
+                            ->info('symbol (Ar 1 500) or code, the ISO 4217 code (1 500 MGA).')
                             ->enumFqcn(CurrencyDisplay::class)
                             ->defaultValue(CurrencyDisplay::Symbol)
                         ->end()
@@ -86,8 +89,11 @@ final class MalagasyIntlBundle extends AbstractBundle
             $ariary[self::CURRENCY_DISPLAY],
         ]);
 
+        $services->set(Malagasy::class)->args(['$ariary' => service(AriaryFormatSettings::class)])->public();
+
         if (class_exists(ConstraintValidator::class)) {
             $services->set(MalagasyPhoneValidator::class)->tag('validator.constraint_validator');
+            $services->set(MalagasyTextValidator::class)->tag('validator.constraint_validator');
             $services->set(AriaryAmountValidator::class)
                 ->args([service(AriaryFormatSettings::class)])
                 ->tag('validator.constraint_validator');

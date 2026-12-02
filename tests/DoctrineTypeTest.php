@@ -23,7 +23,6 @@ final class DoctrineTypeTest extends KernelTestCase
     private const float DECIMAL_AMOUNT = 1500.2;
     private const int PRECISION = 20;
     private const int SCALE = 2;
-    private const string DECIMAL_TEXT = '1500.2';
     /** How most drivers return DECIMAL and integer columns. */
     private const string DECIMAL_COLUMN_TEXT = '1500.20';
     private const string DECIMAL_DIGITS = '1500.2';
@@ -69,7 +68,7 @@ final class DoctrineTypeTest extends KernelTestCase
             'NUMERIC(20, 2)',
             $type->getSQLDeclaration(['precision' => self::PRECISION, 'scale' => self::SCALE], $this->platform),
         );
-        self::assertSame(self::DECIMAL_TEXT, $type->convertToDatabaseValue(Ariary::fromFloat(self::DECIMAL_AMOUNT), $this->platform));
+        self::assertSame(self::DECIMAL_DIGITS, $type->convertToDatabaseValue(Ariary::fromFloat(self::DECIMAL_AMOUNT), $this->platform));
         self::assertNull($type->convertToDatabaseValue(null, $this->platform));
         self::assertNull($type->convertToPHPValue(null, $this->platform));
     }
@@ -84,6 +83,7 @@ final class DoctrineTypeTest extends KernelTestCase
         yield 'an int from the driver' => [self::AMOUNT, self::INTEGER_TEXT];
         yield 'a float from the driver' => [self::DECIMAL_AMOUNT, self::DECIMAL_DIGITS];
         yield 'a decimal column beyond any float' => [self::EXACT_COLUMN_TEXT, self::EXACT_COLUMN_TEXT];
+        yield 'negative decimal text' => [self::NEGATIVE_TEXT, self::NEGATIVE_TEXT];
     }
 
     #[DataProvider('storedAmounts')]
@@ -103,8 +103,7 @@ final class DoctrineTypeTest extends KernelTestCase
         yield 'phone, not an operator' => [PhoneNumberType::NAME, self::UNKNOWN_OPERATOR_E164];
         yield 'phone, not text' => [PhoneNumberType::NAME, self::AMOUNT];
         yield 'ariary, not a number' => [AriaryType::NAME, 'Ar 1 500'];
-        yield 'ariary, negative text' => [AriaryType::NAME, self::NEGATIVE_TEXT];
-        yield 'ariary, a negative int from the driver' => [AriaryType::NAME, -self::AMOUNT];
+        yield 'ariary, an infinite float from the driver' => [AriaryType::NAME, INF];
     }
 
     #[DataProvider('unreadableValues')]

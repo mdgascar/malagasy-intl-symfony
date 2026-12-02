@@ -25,6 +25,8 @@ Mdgascar\MalagasyIntlBundle\MalagasyIntlBundle::class => ['all' => true],
 Each part needs its library and is skipped without it: the constraints need
 `symfony/validator`, the filters `twig/twig`, and the types DoctrineBundle (DBAL 4).
 
+The core `Malagasy` facade is a public service with your `ariary` config: type-hint `Malagasy` in a constructor, or `$container->get(Malagasy::class)`.
+
 ## Requirements
 
 PHP 8.3, 8.4 or 8.5 with Symfony 7.4 LTS, or Symfony 8.x on PHP 8.4 and later. Full list:
@@ -47,11 +49,16 @@ final class OrderInput
 }
 ```
 
-| Constraint | Passes for | Fails for |
-| --- | --- | --- |
-| `MalagasyPhone` | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line), a `PhoneNumber` | `031 12 345 67` (no operator), anything not text |
-| `MalagasyPhone(type: PhoneLineType::Mobile)` | `034 12 345 67` | `020 22 421 19` (fixed line) |
-| `AriaryAmount` | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON, an `Ariary` | `-1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| Constraint                                   | Passes for                                                                                                      | Fails for                                                     |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `MalagasyPhone`                              | `034 12 345 67`, `+261 34 12 345 67`, `020 22 421 19` (fixed line), a `PhoneNumber`                             | `031 12 345 67` (no operator), anything not text              |
+| `MalagasyPhone(type: PhoneLineType::Mobile)` | `034 12 345 67`                                                                                                 | `020 22 421 19` (fixed line)                                  |
+| `AriaryAmount`                               | `Ar 1 500`, `1.500 Ar`, `1 500,50`, `1500` from JSON, an `Ariary`; negatives only with `sign: AllowedSign::Any` | `- 1`, `1.5` (a dot is not a decimal point by default), `abc` |
+| `MalagasyText(ReadableText::Words)`          | `iraika amby roapolo`                                                                                           | `abc`                                                         |
+| `MalagasyText(ReadableText::Ordinal)`        | `fahatelo`                                                                                                      | `telo`                                                        |
+| `MalagasyText(ReadableText::Date)`           | `2026-11-23`, `23 Novambra 2026`                                                                                | `2026-02-30`                                                  |
+| `MalagasyText(ReadableText::Time)`           | `14:30`, `amin'ny roa ora sy telopolo minitra tolakandro`                                                       | `25:00`                                                       |
+| `MalagasyText(ReadableText::DateTime)`       | `2026-11-23T14:30`                                                                                              | `2026-11-23`                                                  |
 
 `null` and `''` pass, as with Symfony's own constraints: add `NotBlank` to require a value.
 Messages come in English and French (domain `validators`) and can be changed per use with
@@ -89,13 +96,15 @@ parse). A stored value that is not a valid number or amount fails with Doctrine'
 ## Twig
 
 ```twig
-{{ order.total|ariary }}                    {# Ar 1 500 #}
+{{ order.total|ariary }}                    {# 1 500 Ar #}
 {{ order.phone|mg_phone }}                  {# 034 12 345 67 #}
 {{ order.phone|mg_phone('international') }} {# +261 34 12 345 67 #}
 {{ 2026|mg_spell }}                         {# enina amby roapolo sy roa arivo #}
 {{ 3|mg_ordinal }}                          {# fahatelo #}
-{{ '14:30'|mg_time }}                       {# amin'ny roa sy telopolo minitra tolakandro #}
-{{ order.createdAt|mg_datetime }}           {# 23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro #}
+{{ '14:30'|mg_time }}                       {# amin'ny roa ora sy telopolo minitra tolakandro #}
+{{ order.createdAt|mg_datetime }}           {# 23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro #}
+{{ form.phone|mg_phone_input }}           {# 034 12 34: a phone field as typed #}
+{{ form.total|mg_amount_input }}          {# 1 500: an amount field as typed #}
 {{ 30000000|mg_spell('traditional') }}      {# telo safatsiroa #}
 {{ order.createdAt|mg_date }}               {# 27 Novambra 2026 #}
 {{ order.createdAt|mg_date('numeric') }}    {# 27/11/2026 #}
@@ -115,11 +124,11 @@ Only Ariary amounts have options:
 ```yaml
 # config/packages/malagasy_intl.yaml
 malagasy_intl:
-    ariary:
-        grouping: space        # space (Ar 1 500), dot (Ar 1.500), comma (Ar 1,500) or none (Ar 1500)
-        symbol_position: before # before (Ar 1 500) or after (1 500 Ar)
-        decimal: comma         # comma (Ar 1 500,50) or dot
-        currency_display: symbol # symbol (Ar 1 500) or code (MGA 1 500)
+  ariary:
+    grouping: space # space (1 500 Ar), dot (1.500 Ar), comma (1,500 Ar) or none (1500 Ar)
+    symbol_position: after # after (1 500 Ar, the default) or before (Ar 1 500)
+    decimal: comma # comma (1 500,50 Ar) or dot
+    currency_display: symbol # symbol (1 500 Ar) or code (1 500 MGA)
 ```
 
 The `ariary` filter writes with these options. `AriaryAmount` reads every Malagasy

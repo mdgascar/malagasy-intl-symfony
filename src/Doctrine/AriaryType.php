@@ -21,7 +21,7 @@ final class AriaryType extends Type
 {
     public const string NAME = 'mg_ariary';
     /** A DECIMAL column, as the driver returns it. */
-    private const string COLUMN_DIGITS = '/^[0-9]+(?:\.[0-9]+)?$/D';
+    private const string COLUMN_DIGITS = '/^-?[0-9]+(?:\.[0-9]+)?$/D';
 
     /**
      * @param array<string, mixed> $column
