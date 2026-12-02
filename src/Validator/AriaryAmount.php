@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyIntlBundle\Validator;
 
+use Mdgascar\MalagasyIntl\Ariary\AllowedSign;
 use Symfony\Component\Validator\Constraint;
 
 /**

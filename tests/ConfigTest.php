@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyIntlBundle\Tests;
 
+use Mdgascar\MalagasyIntl\Ariary\AriaryFormatSettings;
 use Mdgascar\MalagasyIntl\Ariary\CurrencyDisplay;
 use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;
 use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
-use Mdgascar\MalagasyIntlBundle\AriaryFormatSettings;
+use Mdgascar\MalagasyIntl\Malagasy;
+use Mdgascar\MalagasyIntl\MalagasyIntlException;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 
 final class ConfigTest extends KernelTestCase
 {
+    private const int AMOUNT = 1500;
+
     public function testWithoutConfigTheCoreDefaultsApply(): void
     {
         $options = $this->service($this->boot(), AriaryFormatSettings::class);
@@ -20,6 +24,13 @@ final class ConfigTest extends KernelTestCase
         self::assertSame(Grouping::Space, $options->grouping);
         self::assertSame(SymbolPosition::After, $options->symbolPosition);
         self::assertSame(DecimalSeparator::Comma, $options->decimal);
+    }
+
+    public function testTheFacadeUsesTheConfiguredLayout(): void
+    {
+        $facade = $this->service($this->boot(['ariary' => ['symbol_position' => 'before']]), Malagasy::class);
+
+        self::assertSame("Ar\u{00A0}1\u{00A0}500", $facade->money(self::AMOUNT));
     }
 
     public function testEachOptionCanBeSet(): void
@@ -53,8 +64,8 @@ final class ConfigTest extends KernelTestCase
 
     public function testTheOptionsObjectAlsoRejectsTheSameGroupingAndDecimal(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('malagasy_intl.ariary: grouping and decimal cannot both be "comma".');
+        $this->expectException(MalagasyIntlException::class);
+        $this->expectExceptionMessage('Grouping and decimal cannot both be "comma".');
 
         new AriaryFormatSettings(Grouping::Comma, SymbolPosition::Before, DecimalSeparator::Comma);
     }

@@ -21,12 +21,12 @@ abstract class KernelTestCase extends TestCase
     /**
      * Boots the test app and returns its test container, which exposes private services.
      *
-     * @param array<string, mixed> $mdgUtilsConfig
+     * @param array<string, mixed> $bundleConfig
      */
-    protected function boot(array $mdgUtilsConfig = [], bool $minimal = false): ContainerInterface
+    protected function boot(array $bundleConfig = [], bool $minimal = false): ContainerInterface
     {
         $this->kernel?->shutdown();
-        $this->kernel = new TestKernel($mdgUtilsConfig, $minimal);
+        $this->kernel = new TestKernel($bundleConfig, $minimal);
         $this->kernel->boot();
         $container = $this->kernel->getContainer()->get('test.service_container');
         self::assertInstanceOf(ContainerInterface::class, $container);
