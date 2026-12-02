@@ -18,8 +18,10 @@ use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 
 /**
- * The `ariary`, `mg_phone`, `mg_spell` and `mg_date` filters. Each takes the typed value or
- * the raw one an app usually has at hand, and prints `''` for `null`.
+ * The `ariary`, `mg_phone`, `mg_spell`, `mg_ordinal`, `mg_date`, `mg_time` and `mg_datetime`
+ * filters. Each takes the typed value or the raw one an app usually has at hand, and prints `''`
+ * for `null`. Format, system and style arguments are the typed enum or its value as text
+ * (`'international'`); an unknown text throws `ValueError`.
  *
  * Invalid input throws `MalagasyIntlException`, like the core: a wrong value in a template is a
  * bug to see, not text to hide.
@@ -62,9 +64,9 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
         if ($phone === null) {
             return self::NOTHING;
         }
-        $format = \is_string($format) ? PhoneNumberFormat::from($format) : $format;
+        $phoneNumber = $phone instanceof PhoneNumber ? $phone : PhoneNumber::parse($phone);
 
-        return ($phone instanceof PhoneNumber ? $phone : PhoneNumber::parse($phone))->format($format);
+        return $phoneNumber->format(self::choice(PhoneNumberFormat::class, $format));
     }
 
     /**
@@ -74,9 +76,9 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
      */
     public function spell(int|float|string|null $number, NumberSystem|string $system = NumberSystem::Standard): string
     {
-        $system = \is_string($system) ? NumberSystem::from($system) : $system;
+        $numberSystem = self::choice(NumberSystem::class, $system);
 
-        return $number === null ? self::NOTHING : NumberWords::spell($number, $system);
+        return $number === null ? self::NOTHING : NumberWords::spell($number, $numberSystem);
     }
 
     /**
@@ -84,9 +86,9 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
      */
     public function ordinal(int|string|null $number, NumberSystem|string $system = NumberSystem::Standard): string
     {
-        $system = \is_string($system) ? NumberSystem::from($system) : $system;
+        $numberSystem = self::choice(NumberSystem::class, $system);
 
-        return $number === null ? self::NOTHING : NumberWords::spellOrdinal($number, $system);
+        return $number === null ? self::NOTHING : NumberWords::spellOrdinal($number, $numberSystem);
     }
 
     /**
@@ -95,18 +97,18 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
      */
     public function date(\DateTimeInterface|string|null $date, DateStyle|string $style = DateStyle::DEFAULT): string
     {
-        $style = \is_string($style) ? DateStyle::from($style) : $style;
+        $dateStyle = self::choice(DateStyle::class, $style);
 
         return match (true) {
             $date === null => self::NOTHING,
-            $date instanceof \DateTimeInterface => MalagasyDate::fromDateTime($date)->format($style),
-            default => MalagasyDate::fromString($date)->format($style),
+            $date instanceof \DateTimeInterface => MalagasyDate::fromDateTime($date)->format($dateStyle),
+            default => MalagasyDate::fromString($date)->format($dateStyle),
         };
     }
 
     /**
-     * `{{ order.createdAt|mg_time }}` prints `amin'ny roa ora sy telopolo minitra tolakandro`. Text must be a
-     * time such as `14:30`.
+     * `{{ order.createdAt|mg_time }}` prints
+     * `amin'ny roa ora sy telopolo minitra tolakandro`. Text must be a time such as `14:30`.
      */
     public function time(\DateTimeInterface|string|null $time): string
     {
@@ -118,17 +120,31 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
     }
 
     /**
-     * `{{ order.createdAt|mg_datetime }}` prints `23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro`;
-     * `|mg_datetime('full')` adds the weekday. Text must be such as `2026-11-23T14:30`.
+     * `{{ order.createdAt|mg_datetime }}` prints
+     * `23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro`; `|mg_datetime('full')` adds
+     * the weekday. Text must be such as `2026-11-23T14:30`.
      */
     public function dateTime(\DateTimeInterface|string|null $dateTime, DateStyle|string $style = DateStyle::DEFAULT): string
     {
-        $style = \is_string($style) ? DateStyle::from($style) : $style;
+        $dateStyle = self::choice(DateStyle::class, $style);
 
         return match (true) {
             $dateTime === null => self::NOTHING,
-            $dateTime instanceof \DateTimeInterface => MalagasyDateTime::fromDateTime($dateTime)->spell($style),
-            default => MalagasyDateTime::fromString($dateTime)->spell($style),
+            $dateTime instanceof \DateTimeInterface => MalagasyDateTime::fromDateTime($dateTime)->spell($dateStyle),
+            default => MalagasyDateTime::fromString($dateTime)->spell($dateStyle),
         };
+    }
+
+    /**
+     * @template T of \BackedEnum
+     *
+     * @param class-string<T> $enum
+     * @param T|string $value
+     *
+     * @return T
+     */
+    private static function choice(string $enum, \BackedEnum|string $value): \BackedEnum
+    {
+        return \is_string($value) ? $enum::from($value) : $value;
     }
 }

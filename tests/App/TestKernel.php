@@ -22,10 +22,10 @@ final class TestKernel extends Kernel
     private const string ENVIRONMENT = 'test';
 
     /**
-     * @param array<string, mixed> $mdgUtilsConfig
+     * @param array<string, mixed> $bundleConfig
      */
     public function __construct(
-        private readonly array $mdgUtilsConfig = [],
+        private readonly array $bundleConfig = [],
         private readonly bool $minimal = false,
     ) {
         parent::__construct(self::ENVIRONMENT, true);
@@ -48,7 +48,7 @@ final class TestKernel extends Kernel
 
     public function getCacheDir(): string
     {
-        return sys_get_temp_dir() . '/malagasy-intl-symfony/' . md5(serialize([$this->mdgUtilsConfig, $this->minimal]));
+        return sys_get_temp_dir() . '/malagasy-intl-symfony/' . md5(serialize([$this->bundleConfig, $this->minimal]));
     }
 
     public function getLogDir(): string
@@ -69,6 +69,6 @@ final class TestKernel extends Kernel
             $container->extension('twig', ['strict_variables' => true]);
             $container->extension('doctrine', ['dbal' => ['url' => 'sqlite:///:memory:']]);
         }
-        $container->extension('malagasy_intl', $this->mdgUtilsConfig);
+        $container->extension('malagasy_intl', $this->bundleConfig);
     }
 }

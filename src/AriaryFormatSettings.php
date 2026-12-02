@@ -16,9 +16,9 @@ use Mdgascar\MalagasyIntl\MalagasyIntlException;
  * How the app writes and reads Ariary amounts: the `malagasy_intl.ariary` config, as a service.
  *
  * Writing follows the configured grouping, symbol position, decimal separator and currency
- * display (symbol `Ar` or ISO code `MGA`). Reading
- * accepts every Malagasy separator (space or dot) unless the app writes English-style
- * amounts (`grouping: comma`), in which case it reads exactly that convention.
+ * display (symbol `Ar` or ISO code `MGA`). Reading accepts every Malagasy separator (space or
+ * dot) unless the app writes English-style amounts (`grouping: comma`), in
+ * which case it reads exactly that convention.
  */
 final readonly class AriaryFormatSettings
 {
@@ -48,8 +48,8 @@ final readonly class AriaryFormatSettings
      * Turns form or JSON input into an amount: an `Ariary`, a non-negative int or float, or
      * text such as `'Ar 1 500,50'` read with the configured convention.
      *
-     * @throws MalagasyIntlException with the core error code, or `ErrorCode::InvalidType` for any
-     *                           other type
+     * @throws MalagasyIntlException with the core error code, or `ErrorCode::InvalidType` for
+     *                                any other type
      */
     public function parse(mixed $value): Ariary
     {
@@ -66,7 +66,7 @@ final readonly class AriaryFormatSettings
     }
 
     /**
-     * Like `read()`, but returns `null` instead of throwing.
+     * Like `parse()`, but returns `null` instead of throwing.
      */
     public function tryParse(mixed $value): ?Ariary
     {

@@ -32,7 +32,7 @@ final class AriaryFormatSettingsTest extends TestCase
     }
 
     #[DataProvider('readableAmounts')]
-    public function testReadAcceptsAnAmountInEveryFormAnAppHasIt(mixed $value): void
+    public function testParseAcceptsAnAmountInEveryFormAnAppHasIt(mixed $value): void
     {
         self::assertEquals(self::AMOUNT, (new AriaryFormatSettings())->parse($value)->amount());
     }
@@ -54,7 +54,7 @@ final class AriaryFormatSettingsTest extends TestCase
         self::assertNull($options->tryParse('1 500'));
     }
 
-    public function testReadRejectsOtherTypesWithInvalidType(): void
+    public function testParseRejectsOtherTypesWithInvalidType(): void
     {
         try {
             (new AriaryFormatSettings())->parse([self::AMOUNT]);
@@ -64,7 +64,7 @@ final class AriaryFormatSettingsTest extends TestCase
         }
     }
 
-    public function testTryReadReturnsNullForInvalidInput(): void
+    public function testTryParseReturnsNullForInvalidInput(): void
     {
         $options = new AriaryFormatSettings();
 
