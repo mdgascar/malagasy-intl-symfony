@@ -4,6 +4,14 @@
 Merging `dev` into `main` tags the version in the first heading below and creates the
 GitHub release; Packagist picks up the tag.
 
+## 0.9.0
+
+Requires `mdgascar/malagasy-intl` ^0.17 (spec 0.16.0). **Breaking:** times are said with `ora`
+(hour) after the hour (`amin'ny roa ora sy telopolo minitra tolakandro` for 14:30). Dates, times
+and phone numbers also accept the forms databases and APIs write: one-digit month and day, a
+time after a date, seconds, `9h30`, a time zone (read in Madagascar time, UTC+3), a `(0)` after
+`+261` and a phone number stored as a number.
+
 ## 0.8.0
 
 Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are written with

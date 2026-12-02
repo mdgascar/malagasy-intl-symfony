@@ -105,7 +105,7 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
     }
 
     /**
-     * `{{ order.createdAt|mg_time }}` prints `amin'ny roa sy telopolo minitra tolakandro`. Text must be a
+     * `{{ order.createdAt|mg_time }}` prints `amin'ny roa ora sy telopolo minitra tolakandro`. Text must be a
      * time such as `14:30`.
      */
     public function time(\DateTimeInterface|string|null $time): string
@@ -118,7 +118,7 @@ final class MalagasyIntlTwigExtension extends AbstractExtension
     }
 
     /**
-     * `{{ order.createdAt|mg_datetime }}` prints `23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro`;
+     * `{{ order.createdAt|mg_datetime }}` prints `23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro`;
      * `|mg_datetime('full')` adds the weekday. Text must be such as `2026-11-23T14:30`.
      */
     public function dateTime(\DateTimeInterface|string|null $dateTime, DateStyle|string $style = DateStyle::DEFAULT): string
