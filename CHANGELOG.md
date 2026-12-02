@@ -20,6 +20,8 @@ time after a date, seconds, `9h30`, a time zone (read in Madagascar time, UTC+3)
 | `Mdgascar\MalagasyIntlBundle\Validator\AllowedSign`          | `Mdgascar\MalagasyIntl\Ariary\AllowedSign`          |
 | `InvalidArgumentException` for the same grouping and decimal | `MalagasyIntlException` with `INVALID_TYPE`         |
 
+The core `Malagasy` facade is a public service with your `ariary` config: type-hint `Malagasy` in a constructor, or `$container->get(Malagasy::class)`.
+
 ## 0.8.0
 
 Requires `mdgascar/malagasy-intl` ^0.16 (spec 0.15.0). **Breaking:** amounts are written with

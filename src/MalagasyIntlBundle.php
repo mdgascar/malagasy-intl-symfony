@@ -9,6 +9,7 @@ use Mdgascar\MalagasyIntl\Ariary\CurrencyDisplay;
 use Mdgascar\MalagasyIntl\Ariary\DecimalSeparator;
 use Mdgascar\MalagasyIntl\Ariary\Grouping;
 use Mdgascar\MalagasyIntl\Ariary\SymbolPosition;
+use Mdgascar\MalagasyIntl\Malagasy;
 use Mdgascar\MalagasyIntlBundle\Doctrine\AriaryType;
 use Mdgascar\MalagasyIntlBundle\Doctrine\PhoneNumberType;
 use Mdgascar\MalagasyIntlBundle\Twig\MalagasyIntlTwigExtension;
@@ -86,6 +87,8 @@ final class MalagasyIntlBundle extends AbstractBundle
             $ariary[self::DECIMAL],
             $ariary[self::CURRENCY_DISPLAY],
         ]);
+
+        $services->set(Malagasy::class)->args(['$ariary' => service(AriaryFormatSettings::class)])->public();
 
         if (class_exists(ConstraintValidator::class)) {
             $services->set(MalagasyPhoneValidator::class)->tag('validator.constraint_validator');
