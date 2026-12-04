@@ -2,6 +2,7 @@
 
 # Keep Composer dists lean: only src/, translations/, composer.json, README, CHANGELOG and LICENSE ship.
 /tests export-ignore
+/.config export-ignore
 /tools export-ignore
 /.github export-ignore
 /.gitattributes export-ignore
@@ -9,8 +10,4 @@
 /.editorconfig export-ignore
 /.markdownlint.yaml export-ignore
 /.yamllint.yaml export-ignore
-/.php-cs-fixer.dist.php export-ignore
-/phpstan.neon.dist export-ignore
-/phpunit.xml.dist export-ignore
-/renovate.json export-ignore
 /justfile export-ignore
