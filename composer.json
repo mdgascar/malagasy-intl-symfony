@@ -19,7 +19,7 @@
         "issues": "https://github.com/mdgascar/malagasy-intl-symfony/issues",
         "source": "https://github.com/mdgascar/malagasy-intl-symfony",
         "security": "https://github.com/mdgascar/malagasy-intl-symfony/security/policy",
-        "docs": "https://mdgascar.github.io/malagasy-intl-docs/"
+        "docs": "https://mdgascar.github.io/malagasy-docs/"
     },
     "require": {
         "php": ">=8.3",

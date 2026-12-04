@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/mdgascar/.github/main/profile/assets/mark.png" alt="md.gascar" width="72"></p>
+
 # malagasy-intl-symfony
 
 [![CI](https://github.com/mdgascar/malagasy-intl-symfony/actions/workflows/ci.yml/badge.svg)](https://github.com/mdgascar/malagasy-intl-symfony/actions/workflows/ci.yml)
@@ -10,7 +12,7 @@ numbers, Ariary amounts, number words and dates. Symfony 7.4 LTS and 8, PHP 8.3+
 All the parsing and formatting comes from [mdgascar/malagasy-intl](https://github.com/mdgascar/malagasy-intl-php),
 which follows the shared [malagasy-intl spec](https://github.com/mdgascar/malagasy-intl-spec). This
 bundle only wires it into Symfony. Docs and playground:
-[mdgascar.github.io/malagasy-intl-docs](https://mdgascar.github.io/malagasy-intl-docs/).
+[mdgascar.github.io/malagasy-docs](https://mdgascar.github.io/malagasy-docs/).
 
 ```sh
 composer require mdgascar/malagasy-intl-symfony
@@ -30,7 +32,7 @@ The core `Malagasy` facade is a public service with your `ariary` config: type-h
 ## Requirements
 
 PHP 8.3, 8.4 or 8.5 with Symfony 7.4 LTS, or Symfony 8.x on PHP 8.4 and later. Full list:
-[Supported versions](https://mdgascar.github.io/malagasy-intl-docs/docs/supported-versions/).
+[Supported versions](https://mdgascar.github.io/malagasy-docs/docs/supported-versions/).
 
 ## Validation
 
